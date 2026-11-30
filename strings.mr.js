@@ -274,8 +274,8 @@ registerStrings('mr', {
   'testimonials.quote6': '“न वापरलेल्या आणि मुदतबाह्य प्रतिजैविकांची सुरक्षित विल्हेवाट लावणे ही प्रत्येकाची सामूहिक नागरी जबाबदारी आहे. प्रतिजैविक प्रतिकारशक्तीविरुद्ध (AMR) भारताच्या लढ्यातील हा एक अत्यंत महत्त्वाचा भाग आहे.”',
   // EN: Dr. Nitin Ambadekar
   'testimonials.author6.name': 'डॉ. नितीन अंबाडेकर',
-  // EN: Director Health Services, Mumbai, Maharashtra
-  'testimonials.author6.designation': 'संचालक, आरोग्य सेवा, मुंबई, महाराष्ट्र',
+  // EN: Director Health Services, Maharashtra
+  'testimonials.author6.designation': 'संचालक, आरोग्य सेवा, महाराष्ट्र',
 
   // ── roadmap ───────────────────────────────────────────────────
   // EN: Project Milestones

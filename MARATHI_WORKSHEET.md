@@ -167,7 +167,7 @@ machine translation.
 | `testimonials.author5.designation` | Country Director- India, Director- South Asia Hub, PATH | कंट्री डायरेक्टर - भारत, संचालक - दक्षिण आशिया हब, पाथ (PATH) |
 | `testimonials.quote6` | “Safe disposal of unused and expired antibiotics is a shared civic responsibility. It is a crucial part of India's efforts to combat antimicrobial resistance.” | “न वापरलेल्या आणि मुदतबाह्य प्रतिजैविकांची सुरक्षित विल्हेवाट लावणे ही प्रत्येकाची सामूहिक नागरी जबाबदारी आहे. प्रतिजैविक प्रतिकारशक्तीविरुद्ध (AMR) भारताच्या लढ्यातील हा एक अत्यंत महत्त्वाचा भाग आहे.” |
 | `testimonials.author6.name` | Dr. Nitin Ambadekar | डॉ. नितीन अंबाडेकर |
-| `testimonials.author6.designation` | Director Health Services, Mumbai, Maharashtra | संचालक, आरोग्य सेवा, मुंबई, महाराष्ट्र |
+| `testimonials.author6.designation` | Director Health Services, Maharashtra | संचालक, आरोग्य सेवा, महाराष्ट्र |
 
 ## roadmap  (76/76 done)
 
