@@ -1415,6 +1415,146 @@ var BIN_LOCATIONS = [
     lng: 73.86292403,
     hours: 'Mon–Sat  8 AM–8 PM',
     open: true
+  },
+  {
+    id: 23,
+    name: 'Shivam Medicine Shoppe',
+    address: 'Umbraj, Karad, Satara District',
+    type: 'Pharmacy / Medicine Store',
+    lat: 17.4031614,
+    lng: 74.10102,
+    hours: 'Mon–Sat  9 AM–9 PM',
+    open: true
+  },
+  {
+    id: 24,
+    name: 'Primary Health Centre Khandala',
+    address: 'Khandala, Satara District',
+    type: 'Primary Health Centre',
+    lat: 18.1537961,
+    lng: 73.9738928,
+    hours: '24 / 7',
+    open: true
+  },
+  {
+    id: 25,
+    name: 'Sunny Medical',
+    address: 'Limb, Satara District',
+    type: 'Pharmacy / Medicine Store',
+    lat: 17.7906655,
+    lng: 74.0092135,
+    hours: 'Mon–Sat  9 AM–9 PM',
+    open: true
+  },
+  {
+    id: 26,
+    name: 'Kohinoor Jeeva Housing Society',
+    address: 'Bibwewadi, Pune',
+    type: 'Residential Drop-off Point',
+    lat: 18.47069322,
+    lng: 73.86664688,
+    hours: 'Open 24/7 for Residents & Public',
+    open: true
+  },
+  {
+    id: 27,
+    name: 'Kumar Park Housing Society',
+    address: 'Bibwewadi / Market Yard, Pune',
+    type: 'Residential Drop-off Point',
+    lat: 18.48100876,
+    lng: 73.86584485,
+    hours: 'Open 24/7 for Residents & Public',
+    open: true
+  },
+  {
+    id: 28,
+    name: 'Purple Castle Housing Society',
+    address: 'Bibwewadi, Pune',
+    type: 'Residential Drop-off Point',
+    lat: 18.46053855,
+    lng: 73.8653034,
+    hours: 'Open 24/7 for Residents & Public',
+    open: true
+  },
+  {
+    id: 29,
+    name: 'Chintamani Residency',
+    address: 'Bibwewadi, Pune',
+    type: 'Residential Drop-off Point',
+    lat: 18.46040269,
+    lng: 73.86385407,
+    hours: 'Open 24/7 for Residents & Public',
+    open: true
+  },
+  {
+    id: 30,
+    name: 'Gaganvihar Housing Society',
+    address: 'Market Yard / Bibwewadi, Pune',
+    type: 'Residential Drop-off Point',
+    lat: 18.48079561,
+    lng: 73.87557393,
+    hours: 'Open 24/7 for Residents & Public',
+    open: true
+  },
+  {
+    id: 31,
+    name: 'Gangadham Phase 2',
+    address: 'Market Yard / Bibwewadi, Pune',
+    type: 'Residential Drop-off Point',
+    lat: 18.47959451,
+    lng: 73.87558541,
+    hours: 'Open 24/7 for Residents & Public',
+    open: true
+  },
+  {
+    id: 32,
+    name: 'Laxmi Township Phase II',
+    address: 'Laxmi Township, Pune',
+    type: 'Residential Drop-off Point',
+    lat: 18.57836494,
+    lng: 73.87430227,
+    hours: 'Open 24/7 for Residents & Public',
+    open: true
+  },
+  {
+    id: 33,
+    name: 'Ganga Kunj CHS',
+    address: 'Pune',
+    type: 'Residential Drop-off Point',
+    lat: 18.58091814,
+    lng: 73.87180805,
+    hours: 'Open 24/7 for Residents & Public',
+    open: true
+  },
+  {
+    id: 34,
+    name: 'Irene Tower CHS',
+    address: 'Baner / Balewadi, Pune',
+    type: 'Residential Drop-off Point',
+    lat: 18.56285839,
+    lng: 73.79558571,
+    hours: 'Open 24/7 for Residents & Public',
+    open: true
+  },
+  {
+    id: 35,
+    name: 'Mont Vert Pristine CHS',
+    address: 'Aundh / Baner, Pune',
+    type: 'Residential Drop-off Point',
+    lat: 18.56463573,
+    lng: 73.83897269,
+    hours: 'Open 24/7 for Residents & Public',
+    open: true
+  },
+  {
+    id: 36,
+    name: 'Manychiwadi',
+    address: 'Patan / Karad, Satara District',
+    type: 'Community Health / Drop-off Point',
+    lat: 17.257561,
+    lng: 73.979324,
+    hours: 'Mon–Sat  9 AM–5 PM',
+    open: true
   }
 ];
 
