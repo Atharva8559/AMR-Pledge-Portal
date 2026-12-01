@@ -158,6 +158,7 @@ async function setLanguage(lang) {
     document.documentElement.setAttribute('lang', 'en');
     updateLanguageImages('en');
     updateQuizLanguage('en');
+    if (typeof refreshVideoViewsLabel === 'function') refreshVideoViewsLabel();
     return;
   }
 
@@ -183,6 +184,7 @@ async function setLanguage(lang) {
   document.documentElement.setAttribute('lang', lang);
   updateLanguageImages(lang);
   updateQuizLanguage(lang);
+  if (typeof refreshVideoViewsLabel === 'function') refreshVideoViewsLabel();
 }
 
 // Current translation for a key, falling back to the cached inline English
@@ -247,6 +249,91 @@ window.I18N = I18N;
 // with local fallback so the count ALWAYS displays and updates in real time.
 const PLEDGE_COUNTER_URL = '/api/pledge';
 const LOCAL_PLEDGE_KEY = 'dfh_local_pledge_count';
+const LOCAL_VIDEO_VIEWS_KEY = 'dfh_video_views';
+
+var _currentVideoViews = 0;
+var _hasRecordedVideoView = false;
+var _syncedVideoViewsFromServer = false;
+
+function refreshVideoViewsLabel() {
+  var labelEl = document.getElementById('videoViewsLabel');
+  if (!labelEl) return;
+  var lang = (window.I18N && window.I18N.lang) || 'en';
+  if (lang === 'mr') {
+    labelEl.textContent = 'वेळा पाहिले';
+  } else {
+    labelEl.textContent = _currentVideoViews === 1 ? 'view' : 'views';
+  }
+}
+
+function showVideoViewsCount(total) {
+  var valueEl = document.getElementById('videoViewsCount');
+  if (!valueEl || total === null || total === undefined) return;
+  var n = Math.max(0, parseInt(total, 10) || 0);
+  _currentVideoViews = n;
+  valueEl.textContent = n.toLocaleString('en-IN');
+  refreshVideoViewsLabel();
+}
+
+function recordVideoView() {
+  var base = 0;
+  try {
+    base = Math.max(parseInt(localStorage.getItem(LOCAL_VIDEO_VIEWS_KEY) || '0', 10) || 0, _currentVideoViews);
+  } catch (e) {
+    base = _currentVideoViews;
+  }
+  var localCount = base + 1;
+  try { localStorage.setItem(LOCAL_VIDEO_VIEWS_KEY, String(localCount)); } catch (e) {}
+  showVideoViewsCount(localCount);
+
+  if (!PLEDGE_COUNTER_URL || typeof fetch !== 'function') {
+    return Promise.resolve(localCount);
+  }
+
+  return fetch(PLEDGE_COUNTER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'video_view' })
+  })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) {
+      var n = data && Number(data.video_views);
+      if (Number.isFinite(n) && n >= 0) {
+        try { localStorage.setItem(LOCAL_VIDEO_VIEWS_KEY, String(n)); } catch (e) {}
+        showVideoViewsCount(n);
+        return n;
+      }
+      return localCount;
+    })
+    .catch(function () { return localCount; });
+}
+
+function initHeroVideoViewCounter() {
+  if (!_syncedVideoViewsFromServer) {
+    try {
+      var cached = parseInt(localStorage.getItem(LOCAL_VIDEO_VIEWS_KEY) || '', 10);
+      if (Number.isFinite(cached) && cached >= 0) {
+        showVideoViewsCount(cached);
+      }
+    } catch (e) {}
+  }
+
+  var heroVideo = document.getElementById('heroVideoPlayer');
+  if (heroVideo && !heroVideo.dataset.viewListenerAttached) {
+    heroVideo.dataset.viewListenerAttached = '1';
+    heroVideo.addEventListener('play', function () {
+      if (_hasRecordedVideoView) return;
+      _hasRecordedVideoView = true;
+      recordVideoView();
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHeroVideoViewCounter);
+} else {
+  initHeroVideoViewCounter();
+}
 
 // Ask the backend to record this pledge and return the new total in real time.
 function recordPledge() {
@@ -284,15 +371,22 @@ function recordPledge() {
   return Promise.race([request, timeout]);
 }
 
-// Background sync: fetch current pledge count on load so the counter is fresh
+// Background sync: fetch current pledge & video view counts on load so counters stay fresh
 (function syncPledgeOnLoad() {
   if (typeof fetch !== 'function') return;
   fetch(PLEDGE_COUNTER_URL)
     .then(function (res) { return res.ok ? res.json() : null; })
     .then(function (data) {
-      if (data && Number.isFinite(Number(data.count))) {
+      if (!data) return;
+      if (Number.isFinite(Number(data.count))) {
         var n = Number(data.count);
         try { localStorage.setItem(LOCAL_PLEDGE_KEY, String(n)); } catch (e) {}
+      }
+      if (Number.isFinite(Number(data.video_views))) {
+        var v = Number(data.video_views);
+        _syncedVideoViewsFromServer = true;
+        try { localStorage.setItem(LOCAL_VIDEO_VIEWS_KEY, String(v)); } catch (e) {}
+        showVideoViewsCount(v);
       }
     })
     .catch(function () {});

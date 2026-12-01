@@ -9,6 +9,11 @@ const port = process.env.PORT || 3000;
 const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMAkBgfhD47rOBERGpEYhVeqY3Q4byo401V_8KTyK_tMNqgTv7br5Ov5rCS_noIeM7KA/exec';
 const COUNTS_FILE = path.join(__dirname, 'counts.json');
 
+// Tracks whether the deployed Google Apps Script Web App returns `video_views`.
+// Prevents forwarding `{ action: 'video_view' }` to older Apps Script versions
+// where unknown actions fall through to the default `pledge` increment.
+let appsScriptSupportsVideoViews = false;
+
 // GZIP compression for fast text, script, CSS and JSON delivery
 app.use(compression({
   threshold: 1024,
@@ -28,20 +33,22 @@ function getCounts() {
       const data = JSON.parse(fs.readFileSync(COUNTS_FILE, 'utf8'));
       return {
         pledge_count: Number(data.pledge_count) || 0,
-        quiz_count: Number(data.quiz_count) || 0
+        quiz_count: Number(data.quiz_count) || 0,
+        video_views: Number(data.video_views) || 0
       };
     }
   } catch (err) {
     console.error('Error reading counts.json:', err);
   }
-  return { pledge_count: 0, quiz_count: 0 };
+  return { pledge_count: 0, quiz_count: 0, video_views: 0 };
 }
 
 function saveCounts(counts) {
   try {
     const payload = {
-      pledge_count: counts.pledge_count,
-      quiz_count: counts.quiz_count,
+      pledge_count: Number(counts.pledge_count) || 0,
+      quiz_count: Number(counts.quiz_count) || 0,
+      video_views: Number(counts.video_views) || 0,
       last_updated: new Date().toISOString()
     };
     fs.writeFileSync(COUNTS_FILE, JSON.stringify(payload, null, 2), 'utf8');
@@ -54,6 +61,7 @@ function saveCounts(counts) {
 
 // GET: Current counts from Google Apps Script
 app.get('/api/pledge', async (req, res) => {
+  const existing = getCounts();
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 4000);
@@ -62,13 +70,20 @@ app.get('/api/pledge', async (req, res) => {
     if (gRes.ok) {
       const data = await gRes.json();
       if (data && Number.isFinite(Number(data.count))) {
-        saveCounts({
+        const hasRemoteVideoViews = Object.prototype.hasOwnProperty.call(data, 'video_views') && Number.isFinite(Number(data.video_views));
+        if (hasRemoteVideoViews) {
+          appsScriptSupportsVideoViews = true;
+        }
+        const merged = {
           pledge_count: Number(data.count),
-          quiz_count: Number(data.quiz_count) || 0
-        });
+          quiz_count: Number(data.quiz_count) || 0,
+          video_views: hasRemoteVideoViews ? Number(data.video_views) : existing.video_views
+        };
+        saveCounts(merged);
         return res.json({
-          count: Number(data.count),
-          quiz_count: Number(data.quiz_count) || 0
+          count: merged.pledge_count,
+          quiz_count: merged.quiz_count,
+          video_views: merged.video_views
         });
       }
     }
@@ -77,14 +92,14 @@ app.get('/api/pledge', async (req, res) => {
   }
 
   // Fallback to local counts if Apps Script is slow
-  const counts = getCounts();
   return res.json({
-    count: counts.pledge_count,
-    quiz_count: counts.quiz_count
+    count: existing.pledge_count,
+    quiz_count: existing.quiz_count,
+    video_views: existing.video_views
   });
 });
 
-// POST: Increment pledge or quiz count directly in Google Apps Script
+// POST: Increment pledge, quiz, or video view count
 app.post('/api/pledge', async (req, res) => {
   let action = 'pledge';
   try {
@@ -99,41 +114,56 @@ app.post('/api/pledge', async (req, res) => {
     // Malformed body: safely default to pledge
   }
 
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
-    const gRes = await fetch(GOOGLE_APPS_SCRIPT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action }),
-      redirect: 'follow',
-      signal: controller.signal
-    });
-    clearTimeout(timeout);
-    if (gRes.ok) {
-      const data = await gRes.json();
-      if (action === 'quiz_complete' && data && Number.isFinite(Number(data.quiz_count))) {
-        const counts = getCounts();
-        counts.quiz_count = Number(data.quiz_count);
-        saveCounts(counts);
-        return res.json({ quiz_count: counts.quiz_count });
-      } else if (data && Number.isFinite(Number(data.count))) {
-        const counts = getCounts();
-        counts.pledge_count = Number(data.count);
-        saveCounts(counts);
-        return res.json({ count: counts.pledge_count });
+  const shouldForwardToAppsScript = action !== 'video_view' || appsScriptSupportsVideoViews;
+
+  if (shouldForwardToAppsScript) {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000);
+      const gRes = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action }),
+        redirect: 'follow',
+        signal: controller.signal
+      });
+      clearTimeout(timeout);
+      if (gRes.ok) {
+        const data = await gRes.json();
+        if (action === 'quiz_complete' && data && Number.isFinite(Number(data.quiz_count))) {
+          const counts = getCounts();
+          counts.quiz_count = Number(data.quiz_count);
+          saveCounts(counts);
+          return res.json({ quiz_count: counts.quiz_count });
+        } else if (action === 'video_view' && data && Number.isFinite(Number(data.video_views))) {
+          const counts = getCounts();
+          counts.video_views = Number(data.video_views);
+          saveCounts(counts);
+          return res.json({ video_views: counts.video_views });
+        } else if (action === 'pledge' && data && Number.isFinite(Number(data.count))) {
+          const counts = getCounts();
+          counts.pledge_count = Number(data.count);
+          saveCounts(counts);
+          return res.json({ count: counts.pledge_count });
+        }
       }
+    } catch (err) {
+      console.warn('Apps Script POST fallback to local increment:', err.message);
     }
-  } catch (err) {
-    console.warn('Apps Script POST fallback to local increment:', err.message);
   }
 
-  // Fallback if Apps Script is unreachable
+  // Fallback if Apps Script is unreachable or doesn't support video_view yet
   const counts = getCounts();
   if (action === 'quiz_complete') {
     counts.quiz_count = (counts.quiz_count || 0) + 1;
     saveCounts(counts);
     return res.json({ quiz_count: counts.quiz_count });
+  }
+
+  if (action === 'video_view') {
+    counts.video_views = (counts.video_views || 0) + 1;
+    saveCounts(counts);
+    return res.json({ video_views: counts.video_views });
   }
 
   counts.pledge_count = (counts.pledge_count || 0) + 1;

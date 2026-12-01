@@ -90,12 +90,23 @@
 
       <!-- Right Column: Animated Video Player -->
       <div class="hero-watch-video-col">
-        <div class="watch-header-badge">
-          <span class="live-red-dot" aria-hidden="true"></span>
-          <span class="watch-text" data-i18n="hero.watch">WATCH</span>
+        <div class="watch-header-row">
+          <div class="watch-header-badge">
+            <span class="live-red-dot" aria-hidden="true"></span>
+            <span class="watch-text" data-i18n="hero.watch">WATCH</span>
+          </div>
+          <div class="video-views-badge" id="videoViewsBadge" aria-live="polite">
+            <svg class="views-eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span class="video-views-count" id="videoViewsCount">0</span>
+            <span class="video-views-label" id="videoViewsLabel" data-i18n="hero.views.label">views</span>
+          </div>
         </div>
         <div class="hero-video-card">
-          <video class="hero-video-player" controls poster="Animated video/Cover.webp" playsinline preload="none">
+          <video class="hero-video-player" id="heroVideoPlayer" controls poster="Animated video/Cover.webp" playsinline preload="none">
             <source src="Animated video/animated_video.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
