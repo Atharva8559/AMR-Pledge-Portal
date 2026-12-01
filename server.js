@@ -9,10 +9,11 @@ const port = process.env.PORT || 3000;
 const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMAkBgfhD47rOBERGpEYhVeqY3Q4byo401V_8KTyK_tMNqgTv7br5Ov5rCS_noIeM7KA/exec';
 const COUNTS_FILE = path.join(__dirname, 'counts.json');
 
-// Tracks whether the deployed Google Apps Script Web App returns `video_views`.
-// Prevents forwarding `{ action: 'video_view' }` to older Apps Script versions
-// where unknown actions fall through to the default `pledge` increment.
+// Tracks whether the deployed Google Apps Script Web App returns `video_views` / `visitor_count`.
+// Prevents forwarding custom actions to older Apps Script versions where unknown actions
+// fall through to the default `pledge` increment.
 let appsScriptSupportsVideoViews = false;
+let appsScriptSupportsVisitors = false;
 
 // GZIP compression for fast text, script, CSS and JSON delivery
 app.use(compression({
@@ -34,13 +35,14 @@ function getCounts() {
       return {
         pledge_count: Number(data.pledge_count) || 0,
         quiz_count: Number(data.quiz_count) || 0,
-        video_views: Number(data.video_views) || 0
+        video_views: Number(data.video_views) || 0,
+        visitor_count: Number(data.visitor_count) || 0
       };
     }
   } catch (err) {
     console.error('Error reading counts.json:', err);
   }
-  return { pledge_count: 0, quiz_count: 0, video_views: 0 };
+  return { pledge_count: 0, quiz_count: 0, video_views: 0, visitor_count: 0 };
 }
 
 function saveCounts(counts) {
@@ -49,6 +51,7 @@ function saveCounts(counts) {
       pledge_count: Number(counts.pledge_count) || 0,
       quiz_count: Number(counts.quiz_count) || 0,
       video_views: Number(counts.video_views) || 0,
+      visitor_count: Number(counts.visitor_count) || 0,
       last_updated: new Date().toISOString()
     };
     fs.writeFileSync(COUNTS_FILE, JSON.stringify(payload, null, 2), 'utf8');
@@ -71,19 +74,21 @@ app.get('/api/pledge', async (req, res) => {
       const data = await gRes.json();
       if (data && Number.isFinite(Number(data.count))) {
         const hasRemoteVideoViews = Object.prototype.hasOwnProperty.call(data, 'video_views') && Number.isFinite(Number(data.video_views));
-        if (hasRemoteVideoViews) {
-          appsScriptSupportsVideoViews = true;
-        }
+        const hasRemoteVisitors = Object.prototype.hasOwnProperty.call(data, 'visitor_count') && Number.isFinite(Number(data.visitor_count));
+        if (hasRemoteVideoViews) appsScriptSupportsVideoViews = true;
+        if (hasRemoteVisitors) appsScriptSupportsVisitors = true;
         const merged = {
           pledge_count: Number(data.count),
           quiz_count: Number(data.quiz_count) || 0,
-          video_views: hasRemoteVideoViews ? Number(data.video_views) : existing.video_views
+          video_views: hasRemoteVideoViews ? Number(data.video_views) : existing.video_views,
+          visitor_count: hasRemoteVisitors ? Number(data.visitor_count) : existing.visitor_count
         };
         saveCounts(merged);
         return res.json({
           count: merged.pledge_count,
           quiz_count: merged.quiz_count,
-          video_views: merged.video_views
+          video_views: merged.video_views,
+          visitor_count: merged.visitor_count
         });
       }
     }
@@ -95,11 +100,12 @@ app.get('/api/pledge', async (req, res) => {
   return res.json({
     count: existing.pledge_count,
     quiz_count: existing.quiz_count,
-    video_views: existing.video_views
+    video_views: existing.video_views,
+    visitor_count: existing.visitor_count
   });
 });
 
-// POST: Increment pledge, quiz, or video view count
+// POST: Increment pledge, quiz, video view, or site visit count
 app.post('/api/pledge', async (req, res) => {
   let action = 'pledge';
   try {
@@ -114,7 +120,9 @@ app.post('/api/pledge', async (req, res) => {
     // Malformed body: safely default to pledge
   }
 
-  const shouldForwardToAppsScript = action !== 'video_view' || appsScriptSupportsVideoViews;
+  const shouldForwardToAppsScript =
+    (action !== 'video_view' || appsScriptSupportsVideoViews) &&
+    (action !== 'site_visit' || appsScriptSupportsVisitors);
 
   if (shouldForwardToAppsScript) {
     try {
@@ -140,6 +148,11 @@ app.post('/api/pledge', async (req, res) => {
           counts.video_views = Number(data.video_views);
           saveCounts(counts);
           return res.json({ video_views: counts.video_views });
+        } else if (action === 'site_visit' && data && Number.isFinite(Number(data.visitor_count))) {
+          const counts = getCounts();
+          counts.visitor_count = Number(data.visitor_count);
+          saveCounts(counts);
+          return res.json({ visitor_count: counts.visitor_count });
         } else if (action === 'pledge' && data && Number.isFinite(Number(data.count))) {
           const counts = getCounts();
           counts.pledge_count = Number(data.count);
@@ -152,7 +165,7 @@ app.post('/api/pledge', async (req, res) => {
     }
   }
 
-  // Fallback if Apps Script is unreachable or doesn't support video_view yet
+  // Fallback if Apps Script is unreachable or doesn't support custom action yet
   const counts = getCounts();
   if (action === 'quiz_complete') {
     counts.quiz_count = (counts.quiz_count || 0) + 1;
@@ -164,6 +177,12 @@ app.post('/api/pledge', async (req, res) => {
     counts.video_views = (counts.video_views || 0) + 1;
     saveCounts(counts);
     return res.json({ video_views: counts.video_views });
+  }
+
+  if (action === 'site_visit') {
+    counts.visitor_count = (counts.visitor_count || 0) + 1;
+    saveCounts(counts);
+    return res.json({ visitor_count: counts.visitor_count });
   }
 
   counts.pledge_count = (counts.pledge_count || 0) + 1;

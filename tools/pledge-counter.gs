@@ -1,10 +1,11 @@
 /**
  * DISPOSEFORHEALTH — counter backend (Google Apps Script)
  *
- * Tracks THREE independent numbers:
- *   • Pledge completions   → stored under PLEDGE_KEY, returned as { count: N }
- *   • Quiz completions     → stored under QUIZ_KEY,   returned as { quiz_count: N }
- *   • Animated video views → stored under VIDEO_KEY,  returned as { video_views: N }
+ * Tracks FOUR independent numbers:
+ *   • Pledge completions   → stored under PLEDGE_KEY,  returned as { count: N }
+ *   • Quiz completions     → stored under QUIZ_KEY,    returned as { quiz_count: N }
+ *   • Animated video views → stored under VIDEO_KEY,   returned as { video_views: N }
+ *   • Website visitors     → stored under VISITOR_KEY, returned as { visitor_count: N }
  *
  * Nothing else is stored — no names, no contact details, no IP addresses.
  *
@@ -26,33 +27,37 @@
  *
  * ─── GET request ─────────────────────────────────────────────────────────────
  * Returns all totals without incrementing any:
- *   { "count": 42, "quiz_count": 17, "video_views": 128 }
+ *   { "count": 42, "quiz_count": 17, "video_views": 128, "visitor_count": 540 }
  *
  * ─── POST request ─────────────────────────────────────────────────────────────
  * Body must be JSON with an "action" field:
- *   { "action": "pledge" }        → increments pledge counter, returns { "count": N }
- *   { "action": "quiz_complete" } → increments quiz counter,  returns { "quiz_count": N }
- *   { "action": "video_view" }    → increments video views,   returns { "video_views": N }
+ *   { "action": "pledge" }        → increments pledge counter,  returns { "count": N }
+ *   { "action": "quiz_complete" } → increments quiz counter,    returns { "quiz_count": N }
+ *   { "action": "video_view" }    → increments video views,     returns { "video_views": N }
+ *   { "action": "site_visit" }    → increments site visitors,   returns { "visitor_count": N }
  *
  * ─── STARTING COUNTS ─────────────────────────────────────────────────────────
  * If the campaign already has genuine pledge totals from before this script,
  * set STARTING_PLEDGE_COUNT to that real number. Never invent a number.
  */
 
-var STARTING_PLEDGE_COUNT = 0;   // only ever a real, defensible figure
-var STARTING_QUIZ_COUNT   = 0;
-var STARTING_VIDEO_VIEWS  = 0;
+var STARTING_PLEDGE_COUNT  = 0;   // only ever a real, defensible figure
+var STARTING_QUIZ_COUNT    = 0;
+var STARTING_VIDEO_VIEWS   = 0;
+var STARTING_VISITOR_COUNT = 0;
 
-var PLEDGE_KEY = 'dfh_pledge_count';
-var QUIZ_KEY   = 'dfh_quiz_count';
-var VIDEO_KEY  = 'dfh_video_views';
+var PLEDGE_KEY  = 'dfh_pledge_count';
+var QUIZ_KEY    = 'dfh_quiz_count';
+var VIDEO_KEY   = 'dfh_video_views';
+var VISITOR_KEY = 'dfh_visitor_count';
 
 // ─── GET: report all counters, never increment ──────────────────────────────
 function doGet() {
   return jsonResponse({
-    count:       readCount(PLEDGE_KEY, STARTING_PLEDGE_COUNT),
-    quiz_count:  readCount(QUIZ_KEY,   STARTING_QUIZ_COUNT),
-    video_views: readCount(VIDEO_KEY,  STARTING_VIDEO_VIEWS)
+    count:         readCount(PLEDGE_KEY,  STARTING_PLEDGE_COUNT),
+    quiz_count:    readCount(QUIZ_KEY,    STARTING_QUIZ_COUNT),
+    video_views:   readCount(VIDEO_KEY,   STARTING_VIDEO_VIEWS),
+    visitor_count: readCount(VISITOR_KEY, STARTING_VISITOR_COUNT)
   });
 }
 
@@ -74,6 +79,11 @@ function doPost(e) {
   if (action === 'video_view') {
     var videoTotal = incrementCounter(VIDEO_KEY, STARTING_VIDEO_VIEWS);
     return jsonResponse({ video_views: videoTotal });
+  }
+
+  if (action === 'site_visit') {
+    var visitorTotal = incrementCounter(VISITOR_KEY, STARTING_VISITOR_COUNT);
+    return jsonResponse({ visitor_count: visitorTotal });
   }
 
   // Default: 'pledge'

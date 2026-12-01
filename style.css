@@ -2799,6 +2799,36 @@ footer::after {
   max-width: 360px;
 }
 
+.footer-visitor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: var(--space-5);
+  padding: 0.45rem 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.visitor-badge-icon {
+  color: var(--green-300);
+  flex-shrink: 0;
+}
+
+.visitor-badge-count {
+  font-weight: var(--weight-black);
+  font-size: var(--text-sm);
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.visitor-badge-label {
+  color: rgba(255, 255, 255, 0.78);
+}
+
 /* Column heading. Previously the same size as the body copy beside it and
    separated by nothing but weight; now it is an eyebrow — smaller, uppercase,
    widely tracked and pure white against the muted links below it. */

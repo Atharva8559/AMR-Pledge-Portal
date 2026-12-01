@@ -159,6 +159,7 @@ async function setLanguage(lang) {
     updateLanguageImages('en');
     updateQuizLanguage('en');
     if (typeof refreshVideoViewsLabel === 'function') refreshVideoViewsLabel();
+    if (typeof refreshSiteVisitorsLabel === 'function') refreshSiteVisitorsLabel();
     return;
   }
 
@@ -185,6 +186,7 @@ async function setLanguage(lang) {
   updateLanguageImages(lang);
   updateQuizLanguage(lang);
   if (typeof refreshVideoViewsLabel === 'function') refreshVideoViewsLabel();
+  if (typeof refreshSiteVisitorsLabel === 'function') refreshSiteVisitorsLabel();
 }
 
 // Current translation for a key, falling back to the cached inline English
@@ -250,10 +252,16 @@ window.I18N = I18N;
 const PLEDGE_COUNTER_URL = '/api/pledge';
 const LOCAL_PLEDGE_KEY = 'dfh_local_pledge_count';
 const LOCAL_VIDEO_VIEWS_KEY = 'dfh_video_views';
+const LOCAL_SITE_VISITORS_KEY = 'dfh_site_visitors';
+const SESSION_VISIT_KEY = 'dfh_visit_recorded';
 
 var _currentVideoViews = 0;
 var _hasRecordedVideoView = false;
 var _syncedVideoViewsFromServer = false;
+
+var _currentVisitorCount = 0;
+var _hasRecordedSiteVisit = false;
+var _syncedVisitorsFromServer = false;
 
 function refreshVideoViewsLabel() {
   var labelEl = document.getElementById('videoViewsLabel');
@@ -335,6 +343,94 @@ if (document.readyState === 'loading') {
   initHeroVideoViewCounter();
 }
 
+function refreshSiteVisitorsLabel() {
+  var labelEl = document.getElementById('siteVisitorsLabel');
+  if (!labelEl) return;
+  var lang = (window.I18N && window.I18N.lang) || 'en';
+  if (lang === 'mr') {
+    labelEl.textContent = 'वेबसाइट भेट देणारे';
+  } else {
+    labelEl.textContent = _currentVisitorCount === 1 ? 'website visitor' : 'website visitors';
+  }
+}
+
+function showSiteVisitorsCount(total) {
+  var valueEl = document.getElementById('siteVisitorsCount');
+  if (!valueEl || total === null || total === undefined) return;
+  var n = Math.max(0, parseInt(total, 10) || 0);
+  _currentVisitorCount = n;
+  valueEl.textContent = n.toLocaleString('en-IN');
+  refreshSiteVisitorsLabel();
+}
+
+function hasRecordedVisitInSession() {
+  if (_hasRecordedSiteVisit) return true;
+  try {
+    return sessionStorage.getItem(SESSION_VISIT_KEY) === '1';
+  } catch (e) {
+    return false;
+  }
+}
+
+function markVisitInSession() {
+  _hasRecordedSiteVisit = true;
+  try { sessionStorage.setItem(SESSION_VISIT_KEY, '1'); } catch (e) {}
+}
+
+function recordSiteVisitIfNeeded() {
+  if (hasRecordedVisitInSession()) return Promise.resolve(_currentVisitorCount);
+  markVisitInSession();
+
+  var base = 0;
+  try {
+    base = Math.max(parseInt(localStorage.getItem(LOCAL_SITE_VISITORS_KEY) || '0', 10) || 0, _currentVisitorCount);
+  } catch (e) {
+    base = _currentVisitorCount;
+  }
+  var localCount = base + 1;
+  try { localStorage.setItem(LOCAL_SITE_VISITORS_KEY, String(localCount)); } catch (e) {}
+  showSiteVisitorsCount(localCount);
+
+  if (!PLEDGE_COUNTER_URL || typeof fetch !== 'function') {
+    return Promise.resolve(localCount);
+  }
+
+  return fetch(PLEDGE_COUNTER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'site_visit' })
+  })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) {
+      var n = data && Number(data.visitor_count);
+      if (Number.isFinite(n) && n >= 0) {
+        _syncedVisitorsFromServer = true;
+        try { localStorage.setItem(LOCAL_SITE_VISITORS_KEY, String(n)); } catch (e) {}
+        showSiteVisitorsCount(n);
+        return n;
+      }
+      return localCount;
+    })
+    .catch(function () { return localCount; });
+}
+
+function initSiteVisitorsCounter() {
+  if (!_syncedVisitorsFromServer) {
+    try {
+      var cached = parseInt(localStorage.getItem(LOCAL_SITE_VISITORS_KEY) || '', 10);
+      if (Number.isFinite(cached) && cached >= 0) {
+        showSiteVisitorsCount(cached);
+      }
+    } catch (e) {}
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSiteVisitorsCounter);
+} else {
+  initSiteVisitorsCounter();
+}
+
 // Ask the backend to record this pledge and return the new total in real time.
 function recordPledge() {
   var localCount = 1;
@@ -371,25 +467,39 @@ function recordPledge() {
   return Promise.race([request, timeout]);
 }
 
-// Background sync: fetch current pledge & video view counts on load so counters stay fresh
+// Background sync: fetch current pledge, video view, & visitor counts on load,
+// then record a new website visit once per browser session.
 (function syncPledgeOnLoad() {
-  if (typeof fetch !== 'function') return;
+  if (typeof fetch !== 'function') {
+    recordSiteVisitIfNeeded();
+    return;
+  }
   fetch(PLEDGE_COUNTER_URL)
     .then(function (res) { return res.ok ? res.json() : null; })
     .then(function (data) {
-      if (!data) return;
-      if (Number.isFinite(Number(data.count))) {
-        var n = Number(data.count);
-        try { localStorage.setItem(LOCAL_PLEDGE_KEY, String(n)); } catch (e) {}
-      }
-      if (Number.isFinite(Number(data.video_views))) {
-        var v = Number(data.video_views);
-        _syncedVideoViewsFromServer = true;
-        try { localStorage.setItem(LOCAL_VIDEO_VIEWS_KEY, String(v)); } catch (e) {}
-        showVideoViewsCount(v);
+      if (data) {
+        if (Number.isFinite(Number(data.count))) {
+          var n = Number(data.count);
+          try { localStorage.setItem(LOCAL_PLEDGE_KEY, String(n)); } catch (e) {}
+        }
+        if (Number.isFinite(Number(data.video_views))) {
+          var v = Number(data.video_views);
+          _syncedVideoViewsFromServer = true;
+          try { localStorage.setItem(LOCAL_VIDEO_VIEWS_KEY, String(v)); } catch (e) {}
+          showVideoViewsCount(v);
+        }
+        if (Number.isFinite(Number(data.visitor_count))) {
+          var vis = Number(data.visitor_count);
+          _syncedVisitorsFromServer = true;
+          try { localStorage.setItem(LOCAL_SITE_VISITORS_KEY, String(vis)); } catch (e) {}
+          showSiteVisitorsCount(vis);
+        }
       }
     })
-    .catch(function () {});
+    .catch(function () {})
+    .then(function () {
+      recordSiteVisitIfNeeded();
+    });
 })();
 
 // Count up to the real total. Never invents intermediate precision: it walks
