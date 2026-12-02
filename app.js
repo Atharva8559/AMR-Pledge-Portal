@@ -253,6 +253,8 @@ const PLEDGE_COUNTER_URL = '/api/pledge';
 const LOCAL_PLEDGE_KEY = 'dfh_local_pledge_count';
 const LOCAL_VIDEO_VIEWS_KEY = 'dfh_video_views';
 const LOCAL_SITE_VISITORS_KEY = 'dfh_site_visitors';
+const LOCAL_UNIQUE_VISITORS_KEY = 'dfh_unique_visitors';
+const LOCAL_UNIQUE_VISITOR_FLAG = 'dfh_distinct_visitor_recorded';
 const SESSION_VISIT_KEY = 'dfh_visit_recorded';
 
 var _currentVideoViews = 0;
@@ -260,6 +262,7 @@ var _hasRecordedVideoView = false;
 var _syncedVideoViewsFromServer = false;
 
 var _currentVisitorCount = 0;
+var _currentUniqueVisitorCount = 0;
 var _hasRecordedSiteVisit = false;
 var _syncedVisitorsFromServer = false;
 
@@ -344,13 +347,22 @@ if (document.readyState === 'loading') {
 }
 
 function refreshSiteVisitorsLabel() {
-  var labelEl = document.getElementById('siteVisitorsLabel');
-  if (!labelEl) return;
   var lang = (window.I18N && window.I18N.lang) || 'en';
-  if (lang === 'mr') {
-    labelEl.textContent = 'वेबसाइट भेट देणारे';
-  } else {
-    labelEl.textContent = _currentVisitorCount === 1 ? 'website visitor' : 'website visitors';
+  var labelEl = document.getElementById('siteVisitorsLabel');
+  if (labelEl) {
+    if (lang === 'mr') {
+      labelEl.textContent = 'एकूण भेटी';
+    } else {
+      labelEl.textContent = _currentVisitorCount === 1 ? 'total visit' : 'total visits';
+    }
+  }
+  var uniqueLabelEl = document.getElementById('uniqueVisitorsLabel');
+  if (uniqueLabelEl) {
+    if (lang === 'mr') {
+      uniqueLabelEl.textContent = 'स्वतंत्र भेट देणारे';
+    } else {
+      uniqueLabelEl.textContent = _currentUniqueVisitorCount === 1 ? 'distinct visitor' : 'distinct visitors';
+    }
   }
 }
 
@@ -359,6 +371,15 @@ function showSiteVisitorsCount(total) {
   if (!valueEl || total === null || total === undefined) return;
   var n = Math.max(0, parseInt(total, 10) || 0);
   _currentVisitorCount = n;
+  valueEl.textContent = n.toLocaleString('en-IN');
+  refreshSiteVisitorsLabel();
+}
+
+function showUniqueVisitorsCount(total) {
+  var valueEl = document.getElementById('uniqueVisitorsCount');
+  if (!valueEl || total === null || total === undefined) return;
+  var n = Math.max(0, parseInt(total, 10) || 0);
+  _currentUniqueVisitorCount = n;
   valueEl.textContent = n.toLocaleString('en-IN');
   refreshSiteVisitorsLabel();
 }
@@ -381,6 +402,16 @@ function recordSiteVisitIfNeeded() {
   if (hasRecordedVisitInSession()) return Promise.resolve(_currentVisitorCount);
   markVisitInSession();
 
+  var isUnique = false;
+  try {
+    if (localStorage.getItem(LOCAL_UNIQUE_VISITOR_FLAG) !== '1') {
+      isUnique = true;
+      localStorage.setItem(LOCAL_UNIQUE_VISITOR_FLAG, '1');
+    }
+  } catch (e) {
+    isUnique = false;
+  }
+
   var base = 0;
   try {
     base = Math.max(parseInt(localStorage.getItem(LOCAL_SITE_VISITORS_KEY) || '0', 10) || 0, _currentVisitorCount);
@@ -391,6 +422,16 @@ function recordSiteVisitIfNeeded() {
   try { localStorage.setItem(LOCAL_SITE_VISITORS_KEY, String(localCount)); } catch (e) {}
   showSiteVisitorsCount(localCount);
 
+  var uniqueBase = 0;
+  try {
+    uniqueBase = Math.max(parseInt(localStorage.getItem(LOCAL_UNIQUE_VISITORS_KEY) || '0', 10) || 0, _currentUniqueVisitorCount);
+  } catch (e) {
+    uniqueBase = _currentUniqueVisitorCount;
+  }
+  var localUniqueCount = isUnique ? (uniqueBase + 1) : uniqueBase;
+  try { localStorage.setItem(LOCAL_UNIQUE_VISITORS_KEY, String(localUniqueCount)); } catch (e) {}
+  showUniqueVisitorsCount(localUniqueCount);
+
   if (!PLEDGE_COUNTER_URL || typeof fetch !== 'function') {
     return Promise.resolve(localCount);
   }
@@ -398,18 +439,23 @@ function recordSiteVisitIfNeeded() {
   return fetch(PLEDGE_COUNTER_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ action: 'site_visit' })
+    body: JSON.stringify({ action: 'site_visit', is_unique: isUnique })
   })
     .then(function (res) { return res.ok ? res.json() : null; })
     .then(function (data) {
-      var n = data && Number(data.visitor_count);
+      if (!data) return localCount;
+      var n = Number(data.visitor_count);
       if (Number.isFinite(n) && n >= 0) {
         _syncedVisitorsFromServer = true;
         try { localStorage.setItem(LOCAL_SITE_VISITORS_KEY, String(n)); } catch (e) {}
         showSiteVisitorsCount(n);
-        return n;
       }
-      return localCount;
+      var u = Number(data.unique_visitors);
+      if (Number.isFinite(u) && u >= 0) {
+        try { localStorage.setItem(LOCAL_UNIQUE_VISITORS_KEY, String(u)); } catch (e) {}
+        showUniqueVisitorsCount(u);
+      }
+      return Number.isFinite(n) ? n : localCount;
     })
     .catch(function () { return localCount; });
 }
@@ -420,6 +466,10 @@ function initSiteVisitorsCounter() {
       var cached = parseInt(localStorage.getItem(LOCAL_SITE_VISITORS_KEY) || '', 10);
       if (Number.isFinite(cached) && cached >= 0) {
         showSiteVisitorsCount(cached);
+      }
+      var cachedUnique = parseInt(localStorage.getItem(LOCAL_UNIQUE_VISITORS_KEY) || '', 10);
+      if (Number.isFinite(cachedUnique) && cachedUnique >= 0) {
+        showUniqueVisitorsCount(cachedUnique);
       }
     } catch (e) {}
   }
@@ -493,6 +543,12 @@ function recordPledge() {
           _syncedVisitorsFromServer = true;
           try { localStorage.setItem(LOCAL_SITE_VISITORS_KEY, String(vis)); } catch (e) {}
           showSiteVisitorsCount(vis);
+        }
+        if (Number.isFinite(Number(data.unique_visitors))) {
+          var uniq = Number(data.unique_visitors);
+          _syncedVisitorsFromServer = true;
+          try { localStorage.setItem(LOCAL_UNIQUE_VISITORS_KEY, String(uniq)); } catch (e) {}
+          showUniqueVisitorsCount(uniq);
         }
       }
     })
