@@ -750,16 +750,6 @@ nav ul li a:active {
   align-items: flex-start;
 }
 
-.watch-header-row {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.85rem;
-}
-
 .watch-header-badge {
   display: inline-flex;
   align-items: center;
@@ -772,41 +762,10 @@ nav ul li a:active {
   letter-spacing: 0.08em;
   color: #ffffff;
   text-transform: uppercase;
+  margin-bottom: 0.85rem;
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.video-views-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  background: rgba(0, 0, 0, 0.38);
-  padding: 0.45rem 1rem;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.views-eye-icon {
-  color: var(--green-300);
-  flex-shrink: 0;
-}
-
-.video-views-count {
-  font-weight: 800;
-  color: #ffffff;
-  font-variant-numeric: tabular-nums;
-}
-
-.video-views-label {
-  color: rgba(255, 255, 255, 0.85);
-  font-weight: 600;
 }
 
 .live-red-dot {
@@ -2797,43 +2756,6 @@ footer::after {
   color: rgba(255,255,255,0.6);
   line-height: var(--lh-loose);
   max-width: 360px;
-}
-
-.footer-stats-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-  margin-top: var(--space-5);
-}
-
-.footer-visitor-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 1rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius-full);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.visitor-badge-icon {
-  color: var(--green-300);
-  flex-shrink: 0;
-}
-
-.visitor-badge-count {
-  font-weight: var(--weight-black);
-  font-size: var(--text-sm);
-  color: var(--white);
-  font-variant-numeric: tabular-nums;
-}
-
-.visitor-badge-label {
-  color: rgba(255, 255, 255, 0.78);
 }
 
 /* Column heading. Previously the same size as the body copy beside it and

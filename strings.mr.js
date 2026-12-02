@@ -60,8 +60,6 @@ registerStrings('mr', {
   // ── hero ──────────────────────────────────────────────────────
   // EN: WATCH
   'hero.watch': 'पहा',
-  // EN: views
-  'hero.views.label': 'वेळा पाहिले',
   // EN: Safe Antibiotic Disposal. Safer Communities.
   'hero.logo.subtitle': 'प्रतिजैविकांची सुरक्षित विल्हेवाट. सुरक्षित समाज.',
 
@@ -471,10 +469,6 @@ registerStrings('mr', {
   // ── footer ────────────────────────────────────────────────────
   // EN: Safeguarding antimicrobial efficacy through active community engagement, official collection centers, and public awareness. Supported by Public Health Department, Govt of Maharashtra, NHM, CHRI, PATH & GSK cares.
   'footer.tagline': 'सक्रिय समुदाय सहभाग, अधिकृत संकलन केंद्रे आणि जनजागृतीच्या माध्यमातून प्रतिजैविकांची परिणामकारकता जपणे. सार्वजनिक आरोग्य विभाग, महाराष्ट्र शासन, NHM, CHRI, PATH आणि GSK cares यांच्या सहकार्याने.',
-  // EN: total visits
-  'footer.visitors.label': 'एकूण भेटी',
-  // EN: distinct visitors
-  'footer.unique_visitors.label': 'स्वतंत्र भेट देणारे',
   // EN: Navigation
   'footer.nav.heading': 'मार्गदर्शन',
   // EN: About AMR

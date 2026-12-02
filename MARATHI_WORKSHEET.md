@@ -29,12 +29,11 @@ machine translation.
 | `nav.roadmap` | Roadmap | वाटचाल |
 | `nav.language` | Language | भाषा |
 
-## hero  (3/3 done)
+## hero  (2/2 done)
 
 | Key | English | Marathi |
 |---|---|---|
 | `hero.watch` | WATCH | पहा |
-| `hero.views.label` | views | वेळा पाहिले |
 | `hero.logo.subtitle` | Safe Antibiotic Disposal. Safer Communities. | प्रतिजैविकांची सुरक्षित विल्हेवाट. सुरक्षित समाज. |
 
 ## pledge  (10/10 done)
@@ -275,13 +274,11 @@ machine translation.
 |---|---|---|
 | `partners.title` | OFFICIAL PUBLIC HEALTH & RESEARCH PARTNERS | अधिकृत सार्वजनिक आरोग्य आणि संशोधन भागीदार |
 
-## footer  (17/17 done)
+## footer  (15/15 done)
 
 | Key | English | Marathi |
 |---|---|---|
 | `footer.tagline` | Safeguarding antimicrobial efficacy through active community engagement, official collection centers, and public awareness. Supported by Public Health Department, Govt of Maharashtra, NHM, CHRI, PATH & GSK cares. | सक्रिय समुदाय सहभाग, अधिकृत संकलन केंद्रे आणि जनजागृतीच्या माध्यमातून प्रतिजैविकांची परिणामकारकता जपणे. सार्वजनिक आरोग्य विभाग, महाराष्ट्र शासन, NHM, CHRI, PATH आणि GSK cares यांच्या सहकार्याने. |
-| `footer.visitors.label` | total visits | एकूण भेटी |
-| `footer.unique_visitors.label` | distinct visitors | स्वतंत्र भेट देणारे |
 | `footer.nav.heading` | Navigation | मार्गदर्शन |
 | `footer.nav.about` | About AMR | AMR विषयी |
 | `footer.nav.journey` | Safe Disposal | सुरक्षित विल्हेवाट |
