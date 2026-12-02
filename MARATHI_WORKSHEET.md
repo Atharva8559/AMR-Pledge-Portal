@@ -268,6 +268,29 @@ machine translation.
 | `roadmap.event7.image7.alt` | Presentation on district disposal bin placement initiative and safe collection mechanisms | जिल्हा विल्हेवाट डबा उपक्रम आणि सुरक्षित संकलन यंत्रणेवर सादरीकरण |
 | `roadmap.event7.modal.desc7` | Presentation on district disposal bin placement initiative and safe collection mechanisms. | जिल्हा विल्हेवाट डबा उपक्रम आणि सुरक्षित संकलन यंत्रणेवर सादरीकरण. |
 
+## participate  (17/17 done)
+
+| Key | English | Marathi |
+|---|---|---|
+| `participate.subtitle` | Community Participation | समुदाय सहभाग |
+| `participate.title` | Participate in Dispose for Health Campaign | Dispose for Health मोहिमेत सहभागी व्हा |
+| `participate.desc` | Share your details below to register your participation from your residential society and support safe antibiotic disposal. | सुरक्षित प्रतिजैविक विल्हेवाटीस पाठिंबा देण्यासाठी तुमच्या गृहसंकुलातून सहभाग नोंदवण्याकरिता खालील माहिती भरा. |
+| `participate.name.label` | Name | नाव |
+| `participate.name.placeholder` | Enter your full name | तुमचे पूर्ण नाव लिहा |
+| `participate.flat.label` | Flat Number | फ्लॅट क्रमांक |
+| `participate.flat.placeholder` | e.g., A-402 | उदा., A-402 |
+| `participate.site.label` | Site Name | संकुलाचे नाव (Site Name) |
+| `participate.site.placeholder` | Select your society / site | तुमची सोसायटी / संकुल निवडा |
+| `participate.photo.label` | Photo (Optional) | छायाचित्र (ऐच्छिक) |
+| `participate.photo.upload` | Choose a photo to upload (Optional) | अपलोड करण्यासाठी छायाचित्र निवडा (ऐच्छिक) |
+| `participate.photo.hint` | JPG, PNG or WebP | JPG, PNG किंवा WebP |
+| `participate.photo.remove` | Remove photo | छायाचित्र काढा |
+| `participate.consent.label` | I give my consent to provide this information (and optional photo) for my participation in the Dispose for Health campaign. | Dispose for Health मोहिमेतील माझ्या सहभागासाठी ही माहिती (आणि ऐच्छिक छायाचित्र) देण्यास माझी संमती आहे. |
+| `participate.submit` | Submit Participation | सहभाग नोंदवा |
+| `participate.success.title` | Thank you for participating! | सहभागी झाल्याबद्दल धन्यवाद! |
+| `participate.success.desc` | Your participation in the Dispose for Health campaign has been recorded successfully. | Dispose for Health मोहिमेतील तुमचा सहभाग यशस्वीरित्या नोंदवला गेला आहे. |
+| `participate.success.another` | Submit Another Response | आणखी एक नोंदणी करा |
+
 ## partners  (1/1 done)
 
 | Key | English | Marathi |

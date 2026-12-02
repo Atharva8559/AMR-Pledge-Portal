@@ -462,6 +462,44 @@ registerStrings('mr', {
   'roadmap.event7.image7.alt': 'जिल्हा विल्हेवाट डबा उपक्रम आणि सुरक्षित संकलन यंत्रणेवर सादरीकरण',
   'roadmap.event7.modal.desc7': 'जिल्हा विल्हेवाट डबा उपक्रम आणि सुरक्षित संकलन यंत्रणेवर सादरीकरण.',
 
+  // ── participate ───────────────────────────────────────────────
+  // EN: Community Participation
+  'participate.subtitle': 'समुदाय सहभाग',
+  // EN: Participate in Dispose for Health Campaign
+  'participate.title': 'Dispose for Health मोहिमेत सहभागी व्हा',
+  // EN: Share your details below to register your participation from your residential society and support safe antibiotic disposal.
+  'participate.desc': 'सुरक्षित प्रतिजैविक विल्हेवाटीस पाठिंबा देण्यासाठी तुमच्या गृहसंकुलातून सहभाग नोंदवण्याकरिता खालील माहिती भरा.',
+  // EN: Name
+  'participate.name.label': 'नाव',
+  // EN: Enter your full name
+  'participate.name.placeholder': 'तुमचे पूर्ण नाव लिहा',
+  // EN: Flat Number
+  'participate.flat.label': 'फ्लॅट क्रमांक',
+  // EN: e.g., A-402
+  'participate.flat.placeholder': 'उदा., A-402',
+  // EN: Site Name
+  'participate.site.label': 'संकुलाचे नाव (Site Name)',
+  // EN: Select your society / site
+  'participate.site.placeholder': 'तुमची सोसायटी / संकुल निवडा',
+  // EN: Photo (Optional)
+  'participate.photo.label': 'छायाचित्र (ऐच्छिक)',
+  // EN: Choose a photo to upload (Optional)
+  'participate.photo.upload': 'अपलोड करण्यासाठी छायाचित्र निवडा (ऐच्छिक)',
+  // EN: JPG, PNG or WebP
+  'participate.photo.hint': 'JPG, PNG किंवा WebP',
+  // EN: Remove photo
+  'participate.photo.remove': 'छायाचित्र काढा',
+  // EN: I give my consent to provide this information (and optional photo) for my participation in the Dispose for Health campaign.
+  'participate.consent.label': 'Dispose for Health मोहिमेतील माझ्या सहभागासाठी ही माहिती (आणि ऐच्छिक छायाचित्र) देण्यास माझी संमती आहे.',
+  // EN: Submit Participation
+  'participate.submit': 'सहभाग नोंदवा',
+  // EN: Thank you for participating!
+  'participate.success.title': 'सहभागी झाल्याबद्दल धन्यवाद!',
+  // EN: Your participation in the Dispose for Health campaign has been recorded successfully.
+  'participate.success.desc': 'Dispose for Health मोहिमेतील तुमचा सहभाग यशस्वीरित्या नोंदवला गेला आहे.',
+  // EN: Submit Another Response
+  'participate.success.another': 'आणखी एक नोंदणी करा',
+
   // ── partners ──────────────────────────────────────────────────
   // EN: OFFICIAL PUBLIC HEALTH & RESEARCH PARTNERS
   'partners.title': 'अधिकृत सार्वजनिक आरोग्य आणि संशोधन भागीदार',

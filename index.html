@@ -1550,6 +1550,137 @@
     </div>
   </section>
 
+  <!-- Participate in Dispose for Health Campaign Section -->
+  <section class="participate-section" id="participate" aria-labelledby="participate-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle" data-i18n="participate.subtitle">Community Participation</span>
+        <h2 class="section-title" id="participate-title" data-i18n="participate.title">Participate in Dispose for Health Campaign</h2>
+        <p class="participate-lead" data-i18n="participate.desc">Share your details below to register your participation from your residential society and support safe antibiotic disposal.</p>
+      </div>
+
+      <div class="participate-wrapper reveal">
+        <div class="glass-card participate-card">
+          <form id="participateForm" class="participate-form" novalidate onsubmit="submitParticipation(event)">
+            <div class="participate-form-grid">
+              <div class="participate-field">
+                <label for="participateName">
+                  <span data-i18n="participate.name.label">Name</span>
+                  <span class="field-required" aria-hidden="true">*</span>
+                </label>
+                <input type="text" id="participateName" name="name" required autocomplete="name"
+                  placeholder="Enter your full name" data-i18n-attr="placeholder:participate.name.placeholder">
+              </div>
+
+              <div class="participate-field">
+                <label for="participateFlat">
+                  <span data-i18n="participate.flat.label">Flat Number</span>
+                  <span class="field-required" aria-hidden="true">*</span>
+                </label>
+                <input type="text" id="participateFlat" name="flat_number" required
+                  placeholder="e.g., A-402" data-i18n-attr="placeholder:participate.flat.placeholder">
+              </div>
+            </div>
+
+            <div class="participate-field">
+              <label for="participateSite">
+                <span data-i18n="participate.site.label">Site Name</span>
+                <span class="field-required" aria-hidden="true">*</span>
+              </label>
+              <div class="participate-select-wrap">
+                <select id="participateSite" name="site_name" required>
+                  <option value="" disabled selected data-i18n="participate.site.placeholder">Select your society / site</option>
+                  <option value="Chintamani Residency Bibavewadi">Chintamani Residency Bibavewadi</option>
+                  <option value="Gaganvihar H.S.">Gaganvihar H.S.</option>
+                  <option value="Kohinoor jeeva Housing Society">Kohinoor jeeva Housing Society</option>
+                  <option value="Kumar Park H.S.">Kumar Park H.S.</option>
+                  <option value="Gangadham phase 2">Gangadham phase 2</option>
+                  <option value="Laxmi Township phase I">Laxmi Township phase I</option>
+                  <option value="Laxmi Township phase II">Laxmi Township phase II</option>
+                  <option value="Laxmi Township phase III">Laxmi Township phase III</option>
+                  <option value="Madhuban housing society">Madhuban housing society</option>
+                  <option value="Elite Garden house society">Elite Garden house society</option>
+                  <option value="Mahesh Paradise Society">Mahesh Paradise Society</option>
+                  <option value="Kumar Prerna housing society">Kumar Prerna housing society</option>
+                  <option value="Mont Vert Pristine society">Mont Vert Pristine society</option>
+                  <option value="Gold Coast housing society">Gold Coast housing society</option>
+                  <option value="Irene Tower society">Irene Tower society</option>
+                  <option value="Sigma Aventino Housing society">Sigma Aventino Housing society</option>
+                  <option value="Majestic Euriska">Majestic Euriska</option>
+                  <option value="Alkasa housings Society">Alkasa housings Society</option>
+                  <option value="Margosa Housing society">Margosa Housing society</option>
+                  <option value="Purple castle">Purple castle</option>
+                </select>
+                <svg class="select-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="participate-field">
+              <label for="participatePhoto">
+                <span data-i18n="participate.photo.label">Photo (Optional)</span>
+              </label>
+              <div class="participate-photo-box" id="participatePhotoBox">
+                <input type="file" id="participatePhoto" name="photo" accept="image/jpeg,image/png,image/webp,image/*"
+                  class="participate-file-input" onchange="handleParticipatePhotoChange(this)">
+                <label for="participatePhoto" class="participate-photo-trigger" id="participatePhotoTrigger">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  <span data-i18n="participate.photo.upload">Choose a photo to upload (Optional)</span>
+                  <span class="participate-photo-hint" data-i18n="participate.photo.hint">JPG, PNG or WebP</span>
+                </label>
+
+                <div class="participate-photo-preview" id="participatePhotoPreview" hidden>
+                  <img id="participatePhotoImg" alt="Selected participation photo preview">
+                  <div class="participate-photo-meta">
+                    <span class="participate-photo-name" id="participatePhotoName"></span>
+                    <button type="button" class="btn-remove-photo" onclick="clearParticipatePhoto()"
+                      data-i18n="participate.photo.remove">Remove photo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <label class="participate-consent" for="participateConsent">
+              <input type="checkbox" id="participateConsent" name="consent" required>
+              <span class="participate-consent-text" data-i18n="participate.consent.label">I give my consent to provide this information (and optional photo) for my participation in the Dispose for Health campaign.</span>
+            </label>
+
+            <p id="participateError" class="participate-error" role="alert" hidden></p>
+
+            <button type="submit" class="btn-participate-submit" id="btnParticipateSubmit">
+              <span data-i18n="participate.submit">Submit Participation</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </form>
+
+          <div class="participate-success" id="participateSuccess" hidden>
+            <div class="participate-success-icon" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <h3 data-i18n="participate.success.title">Thank you for participating!</h3>
+            <p data-i18n="participate.success.desc">Your participation in the Dispose for Health campaign has been recorded successfully.</p>
+            <button type="button" class="btn-participate-reset" onclick="resetParticipateForm()"
+              data-i18n="participate.success.another">Submit Another Response</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Official Campaign Partners Section (Bottom of Page) -->
   <section class="partners-banner-bottom">
     <div class="container">

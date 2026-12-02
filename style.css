@@ -4378,3 +4378,362 @@ footer::after {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   PARTICIPATE IN DISPOSE FOR HEALTH CAMPAIGN SECTION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.participate-section {
+  background: var(--green-50);
+  border-top: 1px solid var(--green-100);
+}
+
+.participate-lead {
+  max-width: 60ch;
+  margin: var(--space-3) auto 0;
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: var(--lh-body);
+}
+
+.participate-wrapper {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.participate-card {
+  padding: var(--space-8);
+  background: var(--white);
+  border: 1px solid var(--green-100);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.participate-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.participate-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.participate-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.participate-field label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  color: var(--green-700);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.field-required {
+  color: var(--red-600);
+}
+
+.participate-field input[type="text"],
+.participate-select-wrap select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.78rem 1rem;
+  border: 2px solid var(--green-100);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--gray-50);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out);
+}
+
+.participate-field input[type="text"]:focus,
+.participate-select-wrap select:focus {
+  border-color: var(--green-600);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(0, 104, 87, 0.12);
+}
+
+.participate-select-wrap {
+  position: relative;
+}
+
+.participate-select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.75rem;
+  cursor: pointer;
+}
+
+.select-chevron {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--green-600);
+}
+
+.participate-photo-box {
+  position: relative;
+}
+
+.participate-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.participate-photo-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 96px;
+  padding: var(--space-4);
+  border: 2px dashed var(--green-200);
+  border-radius: var(--radius-md);
+  background: var(--green-50);
+  color: var(--green-700);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .participate-photo-trigger:hover {
+    border-color: var(--green-600);
+    background: var(--white);
+  }
+}
+
+.participate-file-input:focus-visible + .participate-photo-trigger {
+  outline: 2px solid var(--green-600);
+  outline-offset: 2px;
+}
+
+.participate-photo-hint {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: var(--weight-normal);
+}
+
+.participate-photo-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border: 2px solid var(--green-200);
+  border-radius: var(--radius-md);
+  background: var(--green-50);
+}
+
+.participate-photo-preview[hidden] {
+  display: none !important;
+}
+
+.participate-photo-preview img {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--green-200);
+  flex-shrink: 0;
+}
+
+.participate-photo-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.participate-photo-name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.btn-remove-photo {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--red-600);
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: underline;
+}
+
+.participate-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: var(--space-3) var(--space-4);
+  background: var(--gray-50);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  min-height: var(--tap-min);
+}
+
+.participate-consent input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--green-600);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.participate-consent-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--lh-snug);
+}
+
+.participate-error {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--red-100);
+  border: 1px solid rgba(198, 40, 40, 0.25);
+  color: var(--red-700);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.participate-error[hidden] {
+  display: none !important;
+}
+
+.btn-participate-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.9rem 1.75rem;
+  border: none;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--orange-600), var(--orange-500));
+  color: var(--white);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  box-shadow: var(--shadow-cta);
+  transition: transform var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              opacity var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .btn-participate-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-cta-strong);
+  }
+}
+
+.btn-participate-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.participate-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+}
+
+.participate-success[hidden] {
+  display: none !important;
+}
+
+.participate-success-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.participate-success h3 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-black);
+  color: var(--green-900);
+  margin: 0;
+}
+
+.participate-success p {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  max-width: 46ch;
+  margin: 0;
+}
+
+.btn-participate-reset {
+  margin-top: var(--space-2);
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--green-600);
+  background: transparent;
+  color: var(--green-600);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  min-height: var(--tap-min);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .btn-participate-reset:hover {
+    background: var(--green-600);
+    color: var(--white);
+  }
+}
+
+@media (max-width: 640px) {
+  .participate-card {
+    padding: var(--space-5);
+  }
+
+  .participate-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+

@@ -1947,6 +1947,207 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
+// ─── Participate in Dispose for Health Campaign Form ──────────────────────────
+var _participatePhotoDataUrl = null;
+
+function compressImageFileToDataUrl(file, maxDim, quality) {
+  return new Promise(function (resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        var w = img.width;
+        var h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        try {
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        } catch (err) {
+          resolve(ev.target.result);
+        }
+      };
+      img.onerror = function () { reject(new Error('Invalid image file')); };
+      img.src = ev.target.result;
+    };
+    reader.onerror = function () { reject(new Error('Could not read file')); };
+    reader.readAsDataURL(file);
+  });
+}
+
+function handleParticipatePhotoChange(input) {
+  var errEl = document.getElementById('participateError');
+  if (errEl) errEl.hidden = true;
+
+  var file = input && input.files && input.files[0];
+  if (!file) {
+    clearParticipatePhoto();
+    return;
+  }
+
+  var isMr = (window.I18N && window.I18N.lang === 'mr');
+  if (!/^image\/(jpeg|jpg|png|webp)$/i.test(file.type || '') && !file.type.startsWith('image/')) {
+    clearParticipatePhoto();
+    if (errEl) {
+      errEl.textContent = isMr
+        ? 'कृपया JPG, PNG किंवा WebP स्वरूपातील वैध छायाचित्र निवडा.'
+        : 'Please select a valid image file (JPG, PNG, or WebP).';
+      errEl.hidden = false;
+    }
+    return;
+  }
+
+  compressImageFileToDataUrl(file, 1200, 0.82)
+    .then(function (dataUrl) {
+      _participatePhotoDataUrl = dataUrl;
+      var previewWrap = document.getElementById('participatePhotoPreview');
+      var previewImg = document.getElementById('participatePhotoImg');
+      var previewName = document.getElementById('participatePhotoName');
+      var trigger = document.getElementById('participatePhotoTrigger');
+      if (previewImg) previewImg.src = dataUrl;
+      if (previewName) previewName.textContent = file.name;
+      if (previewWrap) previewWrap.hidden = false;
+      if (trigger) trigger.hidden = true;
+    })
+    .catch(function () {
+      clearParticipatePhoto();
+      if (errEl) {
+        errEl.textContent = isMr
+          ? 'छायाचित्र वाचता आले नाही. कृपया दुसरे चित्र वापरून पहा.'
+          : 'Could not read that image. Please try another photo.';
+        errEl.hidden = false;
+      }
+    });
+}
+
+function clearParticipatePhoto() {
+  _participatePhotoDataUrl = null;
+  var input = document.getElementById('participatePhoto');
+  if (input) input.value = '';
+  var previewWrap = document.getElementById('participatePhotoPreview');
+  var previewImg = document.getElementById('participatePhotoImg');
+  var previewName = document.getElementById('participatePhotoName');
+  var trigger = document.getElementById('participatePhotoTrigger');
+  if (previewImg) previewImg.removeAttribute('src');
+  if (previewName) previewName.textContent = '';
+  if (previewWrap) previewWrap.hidden = true;
+  if (trigger) trigger.hidden = false;
+}
+
+function submitParticipation(event) {
+  if (event && event.preventDefault) event.preventDefault();
+
+  var nameEl = document.getElementById('participateName');
+  var siteEl = document.getElementById('participateSite');
+  var flatEl = document.getElementById('participateFlat');
+  var consentEl = document.getElementById('participateConsent');
+  var errEl = document.getElementById('participateError');
+  var submitBtn = document.getElementById('btnParticipateSubmit');
+  var formEl = document.getElementById('participateForm');
+  var successEl = document.getElementById('participateSuccess');
+
+  var isMr = (window.I18N && window.I18N.lang === 'mr');
+  var name = nameEl ? nameEl.value.trim() : '';
+  var siteName = siteEl ? siteEl.value.trim() : '';
+  var flatNumber = flatEl ? flatEl.value.trim() : '';
+  var consent = !!(consentEl && consentEl.checked);
+
+  if (errEl) errEl.hidden = true;
+
+  if (!name || !siteName || !flatNumber) {
+    if (errEl) {
+      errEl.textContent = isMr
+        ? 'कृपया तुमचे नाव, संकुलाचे नाव (Site Name) आणि फ्लॅट क्रमांक भरा.'
+        : 'Please enter your name, select a site name, and enter your flat number.';
+      errEl.hidden = false;
+    }
+    return;
+  }
+
+  if (!consent) {
+    if (errEl) {
+      errEl.textContent = isMr
+        ? 'पुढे जाण्यासाठी कृपया संमती चेकबॉक्सवर टिक करा.'
+        : 'Please tick the consent checkbox to submit your participation.';
+      errEl.hidden = false;
+    }
+    return;
+  }
+
+  if (submitBtn) submitBtn.disabled = true;
+
+  fetch('/api/participate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: name,
+      site_name: siteName,
+      flat_number: flatNumber,
+      photo: _participatePhotoDataUrl || '',
+      consent: true
+    })
+  })
+    .then(function (res) {
+      return res.json().then(function (data) {
+        return { ok: res.ok, data: data };
+      }).catch(function () {
+        return { ok: res.ok, data: null };
+      });
+    })
+    .then(function (result) {
+      if (submitBtn) submitBtn.disabled = false;
+      if (result.ok && result.data && result.data.ok) {
+        if (formEl) formEl.hidden = true;
+        if (successEl) successEl.hidden = false;
+      } else {
+        if (errEl) {
+          errEl.textContent = (result.data && result.data.error) || (isMr
+            ? 'सबमिट करताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.'
+            : 'Unable to submit right now. Please try again.');
+          errEl.hidden = false;
+        }
+      }
+    })
+    .catch(function () {
+      if (submitBtn) submitBtn.disabled = false;
+      if (errEl) {
+        errEl.textContent = isMr
+          ? 'नेटवर्क त्रुटी. कृपया इंटरनेट कनेक्शन तपासून पुन्हा प्रयत्न करा.'
+          : 'Network error. Please check your connection and try again.';
+        errEl.hidden = false;
+      }
+    });
+}
+
+function resetParticipateForm() {
+  var formEl = document.getElementById('participateForm');
+  var successEl = document.getElementById('participateSuccess');
+  var errEl = document.getElementById('participateError');
+  if (formEl) {
+    formEl.reset();
+    formEl.hidden = false;
+  }
+  clearParticipatePhoto();
+  if (errEl) errEl.hidden = true;
+  if (successEl) successEl.hidden = true;
+}
+
+window.handleParticipatePhotoChange = handleParticipatePhotoChange;
+window.clearParticipatePhoto = clearParticipatePhoto;
+window.submitParticipation = submitParticipation;
+window.resetParticipateForm = resetParticipateForm;
+
 // Utility function to escape HTML
 function escapeHTML(str) {
   return str.replace(/[&<>'"]/g,

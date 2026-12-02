@@ -1,12 +1,13 @@
 /**
  * DISPOSEFORHEALTH — counter backend (Google Apps Script)
  *
- * Tracks FIVE independent numbers:
+ * Tracks SIX independent numbers:
  *   • Pledge completions   → stored under PLEDGE_KEY,         returned as { count: N }
  *   • Quiz completions     → stored under QUIZ_KEY,           returned as { quiz_count: N }
  *   • Animated video views → stored under VIDEO_KEY,          returned as { video_views: N }
  *   • Total site visits    → stored under VISITOR_KEY,        returned as { visitor_count: N }
  *   • Distinct visitors    → stored under UNIQUE_VISITOR_KEY, returned as { unique_visitors: N }
+ *   • Campaign entries     → stored under PARTICIPATE_KEY,    returned as { participation_count: N }
  *
  * Nothing else is stored — no names, no contact details, no IP addresses.
  *
@@ -43,26 +44,29 @@
  * set STARTING_PLEDGE_COUNT to that real number. Never invent a number.
  */
 
-var STARTING_PLEDGE_COUNT    = 0;   // only ever a real, defensible figure
-var STARTING_QUIZ_COUNT      = 0;
-var STARTING_VIDEO_VIEWS     = 0;
-var STARTING_VISITOR_COUNT   = 0;
-var STARTING_UNIQUE_VISITORS = 0;
+var STARTING_PLEDGE_COUNT        = 0;   // only ever a real, defensible figure
+var STARTING_QUIZ_COUNT          = 0;
+var STARTING_VIDEO_VIEWS         = 0;
+var STARTING_VISITOR_COUNT       = 0;
+var STARTING_UNIQUE_VISITORS     = 0;
+var STARTING_PARTICIPATION_COUNT = 0;
 
 var PLEDGE_KEY         = 'dfh_pledge_count';
 var QUIZ_KEY           = 'dfh_quiz_count';
 var VIDEO_KEY          = 'dfh_video_views';
 var VISITOR_KEY        = 'dfh_visitor_count';
 var UNIQUE_VISITOR_KEY = 'dfh_unique_visitors';
+var PARTICIPATE_KEY    = 'dfh_participation_count';
 
 // ─── GET: report all counters, never increment ──────────────────────────────
 function doGet() {
   return jsonResponse({
-    count:           readCount(PLEDGE_KEY,         STARTING_PLEDGE_COUNT),
-    quiz_count:      readCount(QUIZ_KEY,           STARTING_QUIZ_COUNT),
-    video_views:     readCount(VIDEO_KEY,          STARTING_VIDEO_VIEWS),
-    visitor_count:   readCount(VISITOR_KEY,        STARTING_VISITOR_COUNT),
-    unique_visitors: readCount(UNIQUE_VISITOR_KEY, STARTING_UNIQUE_VISITORS)
+    count:               readCount(PLEDGE_KEY,         STARTING_PLEDGE_COUNT),
+    quiz_count:          readCount(QUIZ_KEY,           STARTING_QUIZ_COUNT),
+    video_views:         readCount(VIDEO_KEY,          STARTING_VIDEO_VIEWS),
+    visitor_count:       readCount(VISITOR_KEY,        STARTING_VISITOR_COUNT),
+    unique_visitors:     readCount(UNIQUE_VISITOR_KEY, STARTING_UNIQUE_VISITORS),
+    participation_count: readCount(PARTICIPATE_KEY,    STARTING_PARTICIPATION_COUNT)
   });
 }
 
@@ -95,6 +99,11 @@ function doPost(e) {
       visitor_count:   visitorTotal,
       unique_visitors: uniqueTotal
     });
+  }
+
+  if (action === 'participate') {
+    var participationTotal = incrementCounter(PARTICIPATE_KEY, STARTING_PARTICIPATION_COUNT);
+    return jsonResponse({ participation_count: participationTotal });
   }
 
   // Default: 'pledge'

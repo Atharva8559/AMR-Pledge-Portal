@@ -9,6 +9,31 @@ const port = process.env.PORT || 3000;
 const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMAkBgfhD47rOBERGpEYhVeqY3Q4byo401V_8KTyK_tMNqgTv7br5Ov5rCS_noIeM7KA/exec';
 const SEED_COUNTS_FILE = path.join(__dirname, 'counts.json');
 const COUNTS_FILE = path.join(__dirname, 'counts-runtime.json');
+const PARTICIPATIONS_FILE = path.join(__dirname, 'participations-runtime.json');
+const PARTICIPATIONS_UPLOADS_DIR = path.join(__dirname, 'participations-uploads');
+
+const ALLOWED_CAMPAIGN_SITES = new Set([
+  'Chintamani Residency Bibavewadi',
+  'Gaganvihar H.S.',
+  'Kohinoor jeeva Housing Society',
+  'Kumar Park H.S.',
+  'Gangadham phase 2',
+  'Laxmi Township phase I',
+  'Laxmi Township phase II',
+  'Laxmi Township phase III',
+  'Madhuban housing society',
+  'Elite Garden house society',
+  'Mahesh Paradise Society',
+  'Kumar Prerna housing society',
+  'Mont Vert Pristine society',
+  'Gold Coast housing society',
+  'Irene Tower society',
+  'Sigma Aventino Housing society',
+  'Majestic Euriska',
+  'Alkasa housings Society',
+  'Margosa Housing society',
+  'Purple castle'
+]);
 
 // Tracks whether the deployed Google Apps Script Web App returns `video_views`, `visitor_count`,
 // and `unique_visitors`. Prevents forwarding custom actions to older Apps Script versions where
@@ -26,9 +51,9 @@ app.use(compression({
   }
 }));
 
-// Body parsers for API endpoints
-app.use(express.json());
-app.use(express.text({ type: '*/*' }));
+// Body parsers for API endpoints (allow compressed optional photo payloads up to 5mb)
+app.use(express.json({ limit: '5mb' }));
+app.use(express.text({ type: '*/*', limit: '5mb' }));
 
 function getCounts() {
   try {
@@ -217,9 +242,96 @@ app.post('/api/pledge', async (req, res) => {
   return res.json({ count: counts.pledge_count });
 });
 
+// POST: Save campaign participation entry (name, site_name, flat_number, optional photo, consent)
+app.post('/api/participate', (req, res) => {
+  try {
+    let body = req.body;
+    if (typeof body === 'string' && body.trim().length > 0) {
+      body = JSON.parse(body);
+    }
+    if (!body || typeof body !== 'object') {
+      return res.status(400).json({ ok: false, error: 'Invalid request body' });
+    }
+
+    const name = String(body.name || '').trim().slice(0, 120);
+    const siteName = String(body.site_name || '').trim();
+    const flatNumber = String(body.flat_number || '').trim().slice(0, 60);
+    const consent = body.consent === true;
+
+    if (!name || !flatNumber || !ALLOWED_CAMPAIGN_SITES.has(siteName) || !consent) {
+      return res.status(400).json({
+        ok: false,
+        error: 'Please provide your name, a valid site name, flat number, and consent.'
+      });
+    }
+
+    const entryId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    let photoFile = null;
+
+    if (typeof body.photo === 'string' && body.photo.trim().length > 0) {
+      const match = body.photo.trim().match(/^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=]+)$/i);
+      if (!match) {
+        return res.status(400).json({ ok: false, error: 'Unsupported photo format. Use JPG, PNG or WebP.' });
+      }
+      const ext = match[1].toLowerCase() === 'jpeg' ? 'jpg' : match[1].toLowerCase();
+      const buffer = Buffer.from(match[2], 'base64');
+      if (buffer.length > 3 * 1024 * 1024) {
+        return res.status(400).json({ ok: false, error: 'Photo must be smaller than 3 MB.' });
+      }
+      if (!fs.existsSync(PARTICIPATIONS_UPLOADS_DIR)) {
+        fs.mkdirSync(PARTICIPATIONS_UPLOADS_DIR, { recursive: true });
+      }
+      photoFile = `${entryId}.${ext}`;
+      fs.writeFileSync(path.join(PARTICIPATIONS_UPLOADS_DIR, photoFile), buffer);
+    }
+
+    let entries = [];
+    if (fs.existsSync(PARTICIPATIONS_FILE)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(PARTICIPATIONS_FILE, 'utf8'));
+        if (Array.isArray(parsed)) entries = parsed;
+      } catch (err) {
+        console.warn('Could not parse existing participations-runtime.json:', err.message);
+      }
+    }
+
+    entries.push({
+      id: entryId,
+      name,
+      site_name: siteName,
+      flat_number: flatNumber,
+      photo_file: photoFile,
+      consent: true,
+      submitted_at: new Date().toISOString()
+    });
+
+    fs.writeFileSync(PARTICIPATIONS_FILE, JSON.stringify(entries, null, 2), 'utf8');
+    return res.status(201).json({ ok: true, id: entryId });
+  } catch (err) {
+    console.error('Error saving participation entry:', err);
+    return res.status(500).json({ ok: false, error: 'Unable to save submission right now.' });
+  }
+});
+
 // Health check endpoint for GoDaddy monitor
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'healthy', timestamp: new Date().toISOString() });
+});
+
+// Protect runtime PII files, uploaded photos, and server internals from static HTTP exposure
+app.use((req, res, next) => {
+  const reqPath = (req.path || '').toLowerCase();
+  if (
+    reqPath === '/participations-runtime.json' ||
+    reqPath.startsWith('/participations-uploads') ||
+    reqPath === '/counts-runtime.json' ||
+    reqPath === '/counts.json' ||
+    reqPath === '/server.js' ||
+    reqPath.startsWith('/.git')
+  ) {
+    return res.status(404).end();
+  }
+  return next();
 });
 
 // ── Static Asset Serving with High-Performance Caching ────────────────────────

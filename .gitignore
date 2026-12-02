@@ -39,3 +39,5 @@ assets/video/dindi_song_540p.m4v
 godaddy-deploy.zip
 node_modules/
 counts-runtime.json
+participations-runtime.json
+participations-uploads/
