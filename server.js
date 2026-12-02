@@ -7,7 +7,8 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMAkBgfhD47rOBERGpEYhVeqY3Q4byo401V_8KTyK_tMNqgTv7br5Ov5rCS_noIeM7KA/exec';
-const COUNTS_FILE = path.join(__dirname, 'counts.json');
+const SEED_COUNTS_FILE = path.join(__dirname, 'counts.json');
+const COUNTS_FILE = path.join(__dirname, 'counts-runtime.json');
 
 // Tracks whether the deployed Google Apps Script Web App returns `video_views`, `visitor_count`,
 // and `unique_visitors`. Prevents forwarding custom actions to older Apps Script versions where
@@ -31,8 +32,9 @@ app.use(express.text({ type: '*/*' }));
 
 function getCounts() {
   try {
-    if (fs.existsSync(COUNTS_FILE)) {
-      const data = JSON.parse(fs.readFileSync(COUNTS_FILE, 'utf8'));
+    const sourceFile = fs.existsSync(COUNTS_FILE) ? COUNTS_FILE : SEED_COUNTS_FILE;
+    if (fs.existsSync(sourceFile)) {
+      const data = JSON.parse(fs.readFileSync(sourceFile, 'utf8'));
       return {
         pledge_count: Number(data.pledge_count) || 0,
         quiz_count: Number(data.quiz_count) || 0,
@@ -42,7 +44,7 @@ function getCounts() {
       };
     }
   } catch (err) {
-    console.error('Error reading counts.json:', err);
+    console.error('Error reading counts file:', err);
   }
   return { pledge_count: 0, quiz_count: 0, video_views: 0, visitor_count: 0, unique_visitors: 0 };
 }
