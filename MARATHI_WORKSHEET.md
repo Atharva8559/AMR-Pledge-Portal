@@ -275,7 +275,7 @@ machine translation.
 |---|---|---|
 | `participate.subtitle` | Community Participation | समुदाय सहभाग |
 | `participate.title` | Participate in Dispose for Health Campaign | Dispose for Health मोहिमेत सहभागी व्हा |
-| `participate.desc` | Share your details below to register your participation from your residential society and support safe antibiotic disposal. | सुरक्षित प्रतिजैविक विल्हेवाटीस पाठिंबा देण्यासाठी तुमच्या गृहसंकुलातून सहभाग नोंदवण्याकरिता खालील माहिती भरा. |
+| `participate.desc` | Share your details below to register your participation from your residential society and support safe antibiotic disposal. Top performing residents will be awarded with exciting prizes by the RWA/Society President. | सुरक्षित प्रतिजैविक विल्हेवाटीस पाठिंबा देण्यासाठी तुमच्या गृहसंकुलातून सहभाग नोंदवण्याकरिता खालील माहिती भरा. उत्कृष्ट कामगिरी करणाऱ्या रहिवाशांना RWA/सोसायटी अध्यक्षांच्या हस्ते आकर्षक पारितोषिके देऊन गौरविण्यात येईल. |
 | `participate.name.label` | Name | नाव |
 | `participate.name.placeholder` | Enter your full name | तुमचे पूर्ण नाव लिहा |
 | `participate.flat.label` | Flat Number | फ्लॅट क्रमांक |

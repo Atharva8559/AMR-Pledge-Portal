@@ -469,8 +469,8 @@ registerStrings('mr', {
   'participate.subtitle': 'समुदाय सहभाग',
   // EN: Participate in Dispose for Health Campaign
   'participate.title': 'Dispose for Health मोहिमेत सहभागी व्हा',
-  // EN: Share your details below to register your participation from your residential society and support safe antibiotic disposal.
-  'participate.desc': 'सुरक्षित प्रतिजैविक विल्हेवाटीस पाठिंबा देण्यासाठी तुमच्या गृहसंकुलातून सहभाग नोंदवण्याकरिता खालील माहिती भरा.',
+  // EN: Share your details below to register your participation from your residential society and support safe antibiotic disposal. Top performing residents will be awarded with exciting prizes by the RWA/Society President.
+  'participate.desc': 'सुरक्षित प्रतिजैविक विल्हेवाटीस पाठिंबा देण्यासाठी तुमच्या गृहसंकुलातून सहभाग नोंदवण्याकरिता खालील माहिती भरा. उत्कृष्ट कामगिरी करणाऱ्या रहिवाशांना RWA/सोसायटी अध्यक्षांच्या हस्ते आकर्षक पारितोषिके देऊन गौरविण्यात येईल.',
   // EN: Name
   'participate.name.label': 'नाव',
   // EN: Enter your full name
