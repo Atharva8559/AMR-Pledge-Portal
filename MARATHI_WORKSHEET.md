@@ -15,7 +15,7 @@ machine translation.
 | `meta.title` | DISPOSEFORHEALTH \| Antimicrobial Resistance Campaign | DISPOSEFORHEALTH \| प्रतिजैविक प्रतिरोध मोहीम |
 | `meta.description` | Join the global fight against Antimicrobial Resistance (AMR). Take the pledge, access official public health IEC materials, listen to Dindi AMR songs, and track campaign milestones. Supported by NHM, PATH, CHRI & GSK. | प्रतिजैविक प्रतिरोधाविरुद्धच्या (AMR) जागतिक लढ्यात सहभागी व्हा. प्रतिज्ञा घ्या, अधिकृत सार्वजनिक आरोग्य IEC साहित्य पहा, दिंडी AMR गीत ऐका आणि मोहिमेचे टप्पे जाणून घ्या. NHM, PATH, CHRI आणि GSK यांच्या सहकार्याने. |
 
-## nav  (9/9 done)
+## nav  (10/10 done)
 
 | Key | English | Marathi |
 |---|---|---|
@@ -27,6 +27,7 @@ machine translation.
 | `nav.quiz` | AMR Quiz | AMR प्रश्नमंजुषा |
 | `nav.testimonials` | Testimonials | तज्ज्ञांचे विचार |
 | `nav.roadmap` | Roadmap | वाटचाल |
+| `nav.participate` | Participate | सहभाग घ्या |
 | `nav.language` | Language | भाषा |
 
 ## hero  (2/2 done)
@@ -297,7 +298,7 @@ machine translation.
 |---|---|---|
 | `partners.title` | OFFICIAL PUBLIC HEALTH & RESEARCH PARTNERS | अधिकृत सार्वजनिक आरोग्य आणि संशोधन भागीदार |
 
-## footer  (15/15 done)
+## footer  (16/16 done)
 
 | Key | English | Marathi |
 |---|---|---|
@@ -309,6 +310,7 @@ machine translation.
 | `footer.nav.iec` | IEC Library | IEC संग्रह |
 | `footer.nav.quiz` | Quiz Center | प्रश्नमंजुषा केंद्र |
 | `footer.nav.roadmap` | Roadmap | वाटचाल |
+| `footer.nav.participate` | Participate | सहभाग घ्या |
 | `footer.resources.heading` | Resources & Partners | संसाधने आणि भागीदार |
 | `footer.resources.who` | WHO AMR Portal | WHO AMR पोर्टल |
 | `footer.resources.cdc` | CDC Drug Resistance Info | CDC औषध प्रतिरोध माहिती |

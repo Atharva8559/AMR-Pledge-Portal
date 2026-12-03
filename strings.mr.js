@@ -54,6 +54,8 @@ registerStrings('mr', {
   'nav.testimonials': 'तज्ज्ञांचे विचार',
   // EN: Roadmap
   'nav.roadmap': 'वाटचाल',
+  // EN: Participate
+  'nav.participate': 'सहभाग घ्या',
   // EN: Language
   'nav.language': 'भाषा',
 
@@ -521,6 +523,8 @@ registerStrings('mr', {
   'footer.nav.quiz': 'प्रश्नमंजुषा केंद्र',
   // EN: Roadmap
   'footer.nav.roadmap': 'वाटचाल',
+  // EN: Participate
+  'footer.nav.participate': 'सहभाग घ्या',
   // EN: Resources & Partners
   'footer.resources.heading': 'संसाधने आणि भागीदार',
   // EN: WHO AMR Portal
