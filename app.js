@@ -1949,6 +1949,123 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // ─── Participate in Dispose for Health Campaign Form ──────────────────────────
 var _participatePhotoDataUrl = null;
+var _participateCameraStream = null;
+
+function setParticipateDateMaxToday() {
+  var dateEl = document.getElementById('participateDisposalDate');
+  if (!dateEl) return;
+  var now = new Date();
+  var yyyy = now.getFullYear();
+  var mm = String(now.getMonth() + 1).padStart(2, '0');
+  var dd = String(now.getDate()).padStart(2, '0');
+  dateEl.max = yyyy + '-' + mm + '-' + dd;
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setParticipateDateMaxToday);
+} else {
+  setParticipateDateMaxToday();
+}
+
+function showParticipatePhotoPreview(dataUrl, labelText) {
+  _participatePhotoDataUrl = dataUrl;
+  var previewWrap = document.getElementById('participatePhotoPreview');
+  var previewImg = document.getElementById('participatePhotoImg');
+  var previewName = document.getElementById('participatePhotoName');
+  var trigger = document.getElementById('participatePhotoTrigger');
+  var cameraWrap = document.getElementById('participateCameraWrap');
+  if (previewImg) previewImg.src = dataUrl;
+  if (previewName) previewName.textContent = labelText;
+  if (previewWrap) previewWrap.hidden = false;
+  if (trigger) trigger.hidden = true;
+  if (cameraWrap) cameraWrap.hidden = true;
+}
+
+function closeDirectCamera() {
+  if (_participateCameraStream) {
+    _participateCameraStream.getTracks().forEach(function (track) { track.stop(); });
+    _participateCameraStream = null;
+  }
+  var videoEl = document.getElementById('participateCameraVideo');
+  if (videoEl) videoEl.srcObject = null;
+  var cameraWrap = document.getElementById('participateCameraWrap');
+  if (cameraWrap) cameraWrap.hidden = true;
+  var trigger = document.getElementById('participatePhotoTrigger');
+  if (trigger && !_participatePhotoDataUrl) trigger.hidden = false;
+}
+
+function openDirectCamera() {
+  var errEl = document.getElementById('participateError');
+  if (errEl) errEl.hidden = true;
+
+  var isMr = (window.I18N && window.I18N.lang === 'mr');
+  var canUseLiveCamera = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && location.protocol !== 'file:');
+  if (!canUseLiveCamera) {
+    var camInput = document.getElementById('participateCameraInput');
+    if (camInput) camInput.click();
+    return;
+  }
+
+  navigator.mediaDevices.getUserMedia({
+    video: { facingMode: { ideal: 'environment' } },
+    audio: false
+  })
+    .then(function (stream) {
+      _participateCameraStream = stream;
+      var videoEl = document.getElementById('participateCameraVideo');
+      var cameraWrap = document.getElementById('participateCameraWrap');
+      var trigger = document.getElementById('participatePhotoTrigger');
+      if (videoEl) {
+        videoEl.srcObject = stream;
+        if (videoEl.play) videoEl.play().catch(function () {});
+      }
+      if (trigger) trigger.hidden = true;
+      if (cameraWrap) cameraWrap.hidden = false;
+    })
+    .catch(function (err) {
+      var name = err && err.name;
+      if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+        if (errEl) {
+          errEl.textContent = isMr
+            ? 'कॅमेरा परवानगी नाकारली आहे. कृपया ब्राउझर सेटिंग्जमधून परवानगी द्या किंवा "Choose Photo" निवडा.'
+            : 'Camera access was denied. Allow camera permission or use "Choose Photo" to upload.';
+          errEl.hidden = false;
+        }
+      } else {
+        var camInput = document.getElementById('participateCameraInput');
+        if (camInput) camInput.click();
+      }
+    });
+}
+
+function captureDirectCameraPhoto() {
+  var videoEl = document.getElementById('participateCameraVideo');
+  if (!videoEl || !videoEl.videoWidth || !videoEl.videoHeight) return;
+
+  var maxDim = 1200;
+  var w = videoEl.videoWidth;
+  var h = videoEl.videoHeight;
+  if (w > maxDim || h > maxDim) {
+    if (w >= h) {
+      h = Math.round((h * maxDim) / w);
+      w = maxDim;
+    } else {
+      w = Math.round((w * maxDim) / h);
+      h = maxDim;
+    }
+  }
+
+  var canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  var ctx = canvas.getContext('2d');
+  ctx.drawImage(videoEl, 0, 0, w, h);
+
+  var dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+  var isMr = (window.I18N && window.I18N.lang === 'mr');
+  closeDirectCamera();
+  showParticipatePhotoPreview(dataUrl, isMr ? 'कॅमेऱ्याने काढलेले छायाचित्र' : 'Captured photo');
+}
 
 function compressImageFileToDataUrl(file, maxDim, quality) {
   return new Promise(function (resolve, reject) {
@@ -2010,15 +2127,7 @@ function handleParticipatePhotoChange(input) {
 
   compressImageFileToDataUrl(file, 1200, 0.82)
     .then(function (dataUrl) {
-      _participatePhotoDataUrl = dataUrl;
-      var previewWrap = document.getElementById('participatePhotoPreview');
-      var previewImg = document.getElementById('participatePhotoImg');
-      var previewName = document.getElementById('participatePhotoName');
-      var trigger = document.getElementById('participatePhotoTrigger');
-      if (previewImg) previewImg.src = dataUrl;
-      if (previewName) previewName.textContent = file.name;
-      if (previewWrap) previewWrap.hidden = false;
-      if (trigger) trigger.hidden = true;
+      showParticipatePhotoPreview(dataUrl, file.name);
     })
     .catch(function () {
       clearParticipatePhoto();
@@ -2033,8 +2142,11 @@ function handleParticipatePhotoChange(input) {
 
 function clearParticipatePhoto() {
   _participatePhotoDataUrl = null;
+  closeDirectCamera();
   var input = document.getElementById('participatePhoto');
   if (input) input.value = '';
+  var camInput = document.getElementById('participateCameraInput');
+  if (camInput) camInput.value = '';
   var previewWrap = document.getElementById('participatePhotoPreview');
   var previewImg = document.getElementById('participatePhotoImg');
   var previewName = document.getElementById('participatePhotoName');
@@ -2051,6 +2163,7 @@ function submitParticipation(event) {
   var nameEl = document.getElementById('participateName');
   var siteEl = document.getElementById('participateSite');
   var flatEl = document.getElementById('participateFlat');
+  var dateEl = document.getElementById('participateDisposalDate');
   var consentEl = document.getElementById('participateConsent');
   var errEl = document.getElementById('participateError');
   var submitBtn = document.getElementById('btnParticipateSubmit');
@@ -2061,15 +2174,16 @@ function submitParticipation(event) {
   var name = nameEl ? nameEl.value.trim() : '';
   var siteName = siteEl ? siteEl.value.trim() : '';
   var flatNumber = flatEl ? flatEl.value.trim() : '';
+  var disposalDate = dateEl ? dateEl.value.trim() : '';
   var consent = !!(consentEl && consentEl.checked);
 
   if (errEl) errEl.hidden = true;
 
-  if (!name || !siteName || !flatNumber) {
+  if (!name || !siteName || !flatNumber || !disposalDate) {
     if (errEl) {
       errEl.textContent = isMr
-        ? 'कृपया तुमचे नाव, संकुलाचे नाव (Site Name) आणि फ्लॅट क्रमांक भरा.'
-        : 'Please enter your name, select a site name, and enter your flat number.';
+        ? 'कृपया तुमचे नाव, संकुलाचे नाव (Site Name), फ्लॅट क्रमांक आणि विल्हेवाटीची तारीख भरा.'
+        : 'Please enter your name, site name, flat number, and date when disposed.';
       errEl.hidden = false;
     }
     return;
@@ -2094,6 +2208,7 @@ function submitParticipation(event) {
       name: name,
       site_name: siteName,
       flat_number: flatNumber,
+      disposal_date: disposalDate,
       photo: _participatePhotoDataUrl || '',
       consent: true
     })
@@ -2108,6 +2223,7 @@ function submitParticipation(event) {
     .then(function (result) {
       if (submitBtn) submitBtn.disabled = false;
       if (result.ok && result.data && result.data.ok) {
+        closeDirectCamera();
         if (formEl) formEl.hidden = true;
         if (successEl) successEl.hidden = false;
       } else {
@@ -2143,6 +2259,9 @@ function resetParticipateForm() {
   if (successEl) successEl.hidden = true;
 }
 
+window.openDirectCamera = openDirectCamera;
+window.closeDirectCamera = closeDirectCamera;
+window.captureDirectCameraPhoto = captureDirectCameraPhoto;
 window.handleParticipatePhotoChange = handleParticipatePhotoChange;
 window.clearParticipatePhoto = clearParticipatePhoto;
 window.submitParticipation = submitParticipation;

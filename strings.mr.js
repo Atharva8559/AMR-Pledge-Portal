@@ -483,12 +483,18 @@ registerStrings('mr', {
   'participate.site.label': 'संकुलाचे नाव (Site Name)',
   // EN: Select your society / site
   'participate.site.placeholder': 'तुमची सोसायटी / संकुल निवडा',
+  // EN: Date, when disposed?
+  'participate.date.label': 'विल्हेवाट लावण्याची तारीख',
   // EN: Photo (Optional)
   'participate.photo.label': 'छायाचित्र (ऐच्छिक)',
-  // EN: Choose a photo to upload (Optional)
-  'participate.photo.upload': 'अपलोड करण्यासाठी छायाचित्र निवडा (ऐच्छिक)',
-  // EN: JPG, PNG or WebP
-  'participate.photo.hint': 'JPG, PNG किंवा WebP',
+  // EN: Take Photo
+  'participate.photo.camera': 'थेट फोटो काढा',
+  // EN: Choose Photo
+  'participate.photo.upload': 'फोटो निवडा',
+  // EN: Capture Photo
+  'participate.photo.capture': 'फोटो कॅप्चर करा',
+  // EN: Cancel
+  'participate.photo.cancel': 'रद्द करा',
   // EN: Remove photo
   'participate.photo.remove': 'छायाचित्र काढा',
   // EN: I give my consent to provide this information (and optional photo) for my participation in the Dispose for Health campaign.

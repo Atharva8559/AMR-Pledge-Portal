@@ -256,12 +256,15 @@ app.post('/api/participate', (req, res) => {
     const name = String(body.name || '').trim().slice(0, 120);
     const siteName = String(body.site_name || '').trim();
     const flatNumber = String(body.flat_number || '').trim().slice(0, 60);
+    const disposalDate = String(body.disposal_date || '').trim();
     const consent = body.consent === true;
 
-    if (!name || !flatNumber || !ALLOWED_CAMPAIGN_SITES.has(siteName) || !consent) {
+    const validDate = /^\d{4}-\d{2}-\d{2}$/.test(disposalDate) && !Number.isNaN(Date.parse(disposalDate));
+
+    if (!name || !flatNumber || !ALLOWED_CAMPAIGN_SITES.has(siteName) || !validDate || !consent) {
       return res.status(400).json({
         ok: false,
-        error: 'Please provide your name, a valid site name, flat number, and consent.'
+        error: 'Please provide your name, site name, flat number, date of disposal, and consent.'
       });
     }
 
@@ -300,6 +303,7 @@ app.post('/api/participate', (req, res) => {
       name,
       site_name: siteName,
       flat_number: flatNumber,
+      disposal_date: disposalDate,
       photo_file: photoFile,
       consent: true,
       submitted_at: new Date().toISOString()

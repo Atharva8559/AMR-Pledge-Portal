@@ -1621,22 +1621,54 @@
             </div>
 
             <div class="participate-field">
+              <label for="participateDisposalDate">
+                <span data-i18n="participate.date.label">Date, when disposed?</span>
+                <span class="field-required" aria-hidden="true">*</span>
+              </label>
+              <input type="date" id="participateDisposalDate" name="disposal_date" required>
+            </div>
+
+            <div class="participate-field">
               <label for="participatePhoto">
                 <span data-i18n="participate.photo.label">Photo (Optional)</span>
               </label>
               <div class="participate-photo-box" id="participatePhotoBox">
-                <input type="file" id="participatePhoto" name="photo" accept="image/jpeg,image/png,image/webp,image/*"
+                <input type="file" id="participatePhoto" name="photo" accept="image/*"
                   class="participate-file-input" onchange="handleParticipatePhotoChange(this)">
-                <label for="participatePhoto" class="participate-photo-trigger" id="participatePhotoTrigger">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  <span data-i18n="participate.photo.upload">Choose a photo to upload (Optional)</span>
-                  <span class="participate-photo-hint" data-i18n="participate.photo.hint">JPG, PNG or WebP</span>
-                </label>
+                <input type="file" id="participateCameraInput" accept="image/*" capture="environment"
+                  class="participate-file-input" onchange="handleParticipatePhotoChange(this)">
+
+                <div class="participate-photo-actions" id="participatePhotoTrigger">
+                  <button type="button" class="participate-photo-btn participate-camera-btn" id="btnTakePhotoDirect"
+                    onclick="openDirectCamera()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                    <span data-i18n="participate.photo.camera">Take Photo</span>
+                  </button>
+
+                  <label for="participatePhoto" class="participate-photo-btn participate-upload-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    <span data-i18n="participate.photo.upload">Choose Photo</span>
+                  </label>
+                </div>
+
+                <div class="participate-camera-wrap" id="participateCameraWrap" hidden>
+                  <video id="participateCameraVideo" autoplay playsinline muted></video>
+                  <div class="participate-camera-controls">
+                    <button type="button" class="btn-camera-capture" onclick="captureDirectCameraPhoto()"
+                      data-i18n="participate.photo.capture">Capture Photo</button>
+                    <button type="button" class="btn-camera-cancel" onclick="closeDirectCamera()"
+                      data-i18n="participate.photo.cancel">Cancel</button>
+                  </div>
+                </div>
 
                 <div class="participate-photo-preview" id="participatePhotoPreview" hidden>
                   <img id="participatePhotoImg" alt="Selected participation photo preview">

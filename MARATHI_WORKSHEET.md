@@ -269,7 +269,7 @@ machine translation.
 | `roadmap.event7.image7.alt` | Presentation on district disposal bin placement initiative and safe collection mechanisms | जिल्हा विल्हेवाट डबा उपक्रम आणि सुरक्षित संकलन यंत्रणेवर सादरीकरण |
 | `roadmap.event7.modal.desc7` | Presentation on district disposal bin placement initiative and safe collection mechanisms. | जिल्हा विल्हेवाट डबा उपक्रम आणि सुरक्षित संकलन यंत्रणेवर सादरीकरण. |
 
-## participate  (17/17 done)
+## participate  (20/20 done)
 
 | Key | English | Marathi |
 |---|---|---|
@@ -282,9 +282,12 @@ machine translation.
 | `participate.flat.placeholder` | e.g., A-402 | उदा., A-402 |
 | `participate.site.label` | Site Name | संकुलाचे नाव (Site Name) |
 | `participate.site.placeholder` | Select your society / site | तुमची सोसायटी / संकुल निवडा |
+| `participate.date.label` | Date, when disposed? | विल्हेवाट लावण्याची तारीख |
 | `participate.photo.label` | Photo (Optional) | छायाचित्र (ऐच्छिक) |
-| `participate.photo.upload` | Choose a photo to upload (Optional) | अपलोड करण्यासाठी छायाचित्र निवडा (ऐच्छिक) |
-| `participate.photo.hint` | JPG, PNG or WebP | JPG, PNG किंवा WebP |
+| `participate.photo.camera` | Take Photo | थेट फोटो काढा |
+| `participate.photo.upload` | Choose Photo | फोटो निवडा |
+| `participate.photo.capture` | Capture Photo | फोटो कॅप्चर करा |
+| `participate.photo.cancel` | Cancel | रद्द करा |
 | `participate.photo.remove` | Remove photo | छायाचित्र काढा |
 | `participate.consent.label` | I give my consent to provide this information (and optional photo) for my participation in the Dispose for Health campaign. | Dispose for Health मोहिमेतील माझ्या सहभागासाठी ही माहिती (आणि ऐच्छिक छायाचित्र) देण्यास माझी संमती आहे. |
 | `participate.submit` | Submit Participation | सहभाग नोंदवा |
