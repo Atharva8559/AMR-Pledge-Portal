@@ -1589,7 +1589,7 @@
                 <span class="field-required" aria-hidden="true">*</span>
               </label>
               <div class="participate-select-wrap">
-                <select id="participateSite" name="site_name" required>
+                <select id="participateSite" name="site_name" required onchange="handleParticipateSiteChange(this)">
                   <option value="" disabled selected data-i18n="participate.site.placeholder">Select your society / site</option>
                   <option value="Chintamani Residency Bibavewadi">Chintamani Residency Bibavewadi</option>
                   <option value="Gaganvihar H.S.">Gaganvihar H.S.</option>
@@ -1611,6 +1611,25 @@
                   <option value="Alkasa housings Society">Alkasa housings Society</option>
                   <option value="Margosa Housing society">Margosa Housing society</option>
                   <option value="Purple castle">Purple castle</option>
+                  <option value="Kai. Dashrath Bhangire UPHC Hadapsar">Kai. Dashrath Bhangire UPHC Hadapsar</option>
+                  <option value="Yugpurush raja Shivchtrapati UPHC Bibwewadi">Yugpurush raja Shivchtrapati UPHC Bibwewadi</option>
+                  <option value="Shri Sadguru Shankar Mahraj UPHC Indiranagar">Shri Sadguru Shankar Mahraj UPHC Indiranagar</option>
+                  <option value="Kai. Sadashiv Kawade UPHC">Kai. Sadashiv Kawade UPHC</option>
+                  <option value="Kai. Bapusaheb Kawade UPHC koregaon park">Kai. Bapusaheb Kawade UPHC koregaon park</option>
+                  <option value="Genba Tukaram mhaske UPHC Kalas">Genba Tukaram mhaske UPHC Kalas</option>
+                  <option value="Kai. Baburao Genba Shewale UPHC aundh road">Kai. Baburao Genba Shewale UPHC aundh road</option>
+                  <option value="Umbraj Primary Health Center">Umbraj Primary Health Center</option>
+                  <option value="Vahagaon Sub Center">Vahagaon Sub Center</option>
+                  <option value="Charegaon Sub Center">Charegaon Sub Center</option>
+                  <option value="Primary health centre Sakharwadi, Phaltan Block">Primary health centre Sakharwadi, Phaltan Block</option>
+                  <option value="Primary health centre Indoli, Karad block">Primary health centre Indoli, Karad block</option>
+                  <option value="Limb PHC">Limb PHC</option>
+                  <option value="Maalgaon Sub Centre">Maalgaon Sub Centre</option>
+                  <option value="Kshetrmahuli PHC">Kshetrmahuli PHC</option>
+                  <option value="Khed Subcentre">Khed Subcentre</option>
+                  <option value="Manyachiwadi">Manyachiwadi</option>
+                  <option value="Shirwal PHC">Shirwal PHC</option>
+                  <option value="Other" data-i18n="participate.site.other_option">Other</option>
                 </select>
                 <svg class="select-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
@@ -1618,6 +1637,16 @@
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </div>
+            </div>
+
+            <div class="participate-field participate-other-site" id="participateOtherSiteWrap" hidden>
+              <label for="participateOtherSite">
+                <span data-i18n="participate.site.other_label">Please specify your Site / Society / Health Center Name</span>
+                <span class="field-required" aria-hidden="true">*</span>
+              </label>
+              <input type="text" id="participateOtherSite" name="other_site_name"
+                placeholder="Enter site / society / center name"
+                data-i18n-attr="placeholder:participate.site.other_placeholder">
             </div>
 
             <div class="participate-field">

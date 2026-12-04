@@ -32,7 +32,26 @@ const ALLOWED_CAMPAIGN_SITES = new Set([
   'Majestic Euriska',
   'Alkasa housings Society',
   'Margosa Housing society',
-  'Purple castle'
+  'Purple castle',
+  'Kai. Dashrath Bhangire UPHC Hadapsar',
+  'Yugpurush raja Shivchtrapati UPHC Bibwewadi',
+  'Shri Sadguru Shankar Mahraj UPHC Indiranagar',
+  'Kai. Sadashiv Kawade UPHC',
+  'Kai. Bapusaheb Kawade UPHC koregaon park',
+  'Genba Tukaram mhaske UPHC Kalas',
+  'Kai. Baburao Genba Shewale UPHC aundh road',
+  'Umbraj Primary Health Center',
+  'Vahagaon Sub Center',
+  'Charegaon Sub Center',
+  'Primary health centre Sakharwadi, Phaltan Block',
+  'Primary health centre Indoli, Karad block',
+  'Limb PHC',
+  'Maalgaon Sub Centre',
+  'Kshetrmahuli PHC',
+  'Khed Subcentre',
+  'Manyachiwadi',
+  'Shirwal PHC',
+  'Other'
 ]);
 
 // Tracks whether the deployed Google Apps Script Web App returns `video_views`, `visitor_count`,
@@ -255,13 +274,15 @@ app.post('/api/participate', (req, res) => {
 
     const name = String(body.name || '').trim().slice(0, 120);
     const siteName = String(body.site_name || '').trim();
+    const otherSiteName = String(body.other_site_name || '').trim().slice(0, 160);
     const flatNumber = String(body.flat_number || '').trim().slice(0, 60);
     const disposalDate = String(body.disposal_date || '').trim();
     const consent = body.consent === true;
 
     const validDate = /^\d{4}-\d{2}-\d{2}$/.test(disposalDate) && !Number.isNaN(Date.parse(disposalDate));
+    const validOther = siteName !== 'Other' || otherSiteName.length > 0;
 
-    if (!name || !flatNumber || !ALLOWED_CAMPAIGN_SITES.has(siteName) || !validDate || !consent) {
+    if (!name || !flatNumber || !ALLOWED_CAMPAIGN_SITES.has(siteName) || !validOther || !validDate || !consent) {
       return res.status(400).json({
         ok: false,
         error: 'Please provide your name, site name, flat number, date of disposal, and consent.'
@@ -301,7 +322,8 @@ app.post('/api/participate', (req, res) => {
     entries.push({
       id: entryId,
       name,
-      site_name: siteName,
+      site_name: siteName === 'Other' ? `Other: ${otherSiteName}` : siteName,
+      other_site_name: siteName === 'Other' ? otherSiteName : null,
       flat_number: flatNumber,
       disposal_date: disposalDate,
       photo_file: photoFile,

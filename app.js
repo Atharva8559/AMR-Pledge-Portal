@@ -2157,11 +2157,26 @@ function clearParticipatePhoto() {
   if (trigger) trigger.hidden = false;
 }
 
+function handleParticipateSiteChange(selectEl) {
+  var wrap = document.getElementById('participateOtherSiteWrap');
+  var input = document.getElementById('participateOtherSite');
+  if (!wrap || !input) return;
+  var isOther = !!(selectEl && selectEl.value === 'Other');
+  wrap.hidden = !isOther;
+  input.required = isOther;
+  if (!isOther) {
+    input.value = '';
+  } else {
+    window.setTimeout(function () { input.focus(); }, 40);
+  }
+}
+
 function submitParticipation(event) {
   if (event && event.preventDefault) event.preventDefault();
 
   var nameEl = document.getElementById('participateName');
   var siteEl = document.getElementById('participateSite');
+  var otherSiteEl = document.getElementById('participateOtherSite');
   var flatEl = document.getElementById('participateFlat');
   var dateEl = document.getElementById('participateDisposalDate');
   var consentEl = document.getElementById('participateConsent');
@@ -2173,6 +2188,7 @@ function submitParticipation(event) {
   var isMr = (window.I18N && window.I18N.lang === 'mr');
   var name = nameEl ? nameEl.value.trim() : '';
   var siteName = siteEl ? siteEl.value.trim() : '';
+  var otherSiteName = otherSiteEl ? otherSiteEl.value.trim() : '';
   var flatNumber = flatEl ? flatEl.value.trim() : '';
   var disposalDate = dateEl ? dateEl.value.trim() : '';
   var consent = !!(consentEl && consentEl.checked);
@@ -2186,6 +2202,17 @@ function submitParticipation(event) {
         : 'Please enter your name, site name, flat number, and date when disposed.';
       errEl.hidden = false;
     }
+    return;
+  }
+
+  if (siteName === 'Other' && !otherSiteName) {
+    if (errEl) {
+      errEl.textContent = isMr
+        ? 'कृपया "इतर (Other)" मधील तुमच्या संकुलाचे किंवा केंद्राचे नाव लिहा.'
+        : 'Please specify the name of your society, center, or site under Other.';
+      errEl.hidden = false;
+    }
+    if (otherSiteEl) otherSiteEl.focus();
     return;
   }
 
@@ -2207,6 +2234,7 @@ function submitParticipation(event) {
     body: JSON.stringify({
       name: name,
       site_name: siteName,
+      other_site_name: siteName === 'Other' ? otherSiteName : '',
       flat_number: flatNumber,
       disposal_date: disposalDate,
       photo: _participatePhotoDataUrl || '',
@@ -2254,10 +2282,13 @@ function resetParticipateForm() {
     formEl.reset();
     formEl.hidden = false;
   }
+  handleParticipateSiteChange(document.getElementById('participateSite'));
   clearParticipatePhoto();
   if (errEl) errEl.hidden = true;
   if (successEl) successEl.hidden = true;
 }
+
+window.handleParticipateSiteChange = handleParticipateSiteChange;
 
 window.openDirectCamera = openDirectCamera;
 window.closeDirectCamera = closeDirectCamera;

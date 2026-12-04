@@ -483,6 +483,12 @@ registerStrings('mr', {
   'participate.site.label': 'संकुलाचे नाव (Site Name)',
   // EN: Select your society / site
   'participate.site.placeholder': 'तुमची सोसायटी / संकुल निवडा',
+  // EN: Other
+  'participate.site.other_option': 'इतर (Other)',
+  // EN: Please specify your Site / Society / Health Center Name
+  'participate.site.other_label': 'संकुलाचे / केंद्राचे नाव लिहा',
+  // EN: Enter site / society / center name
+  'participate.site.other_placeholder': 'तुमच्या सोसायटीचे किंवा केंद्राचे नाव लिहा',
   // EN: Date, when disposed?
   'participate.date.label': 'विल्हेवाट लावण्याची तारीख',
   // EN: Photo (Optional)

@@ -269,7 +269,7 @@ machine translation.
 | `roadmap.event7.image7.alt` | Presentation on district disposal bin placement initiative and safe collection mechanisms | जिल्हा विल्हेवाट डबा उपक्रम आणि सुरक्षित संकलन यंत्रणेवर सादरीकरण |
 | `roadmap.event7.modal.desc7` | Presentation on district disposal bin placement initiative and safe collection mechanisms. | जिल्हा विल्हेवाट डबा उपक्रम आणि सुरक्षित संकलन यंत्रणेवर सादरीकरण. |
 
-## participate  (20/20 done)
+## participate  (23/23 done)
 
 | Key | English | Marathi |
 |---|---|---|
@@ -282,6 +282,9 @@ machine translation.
 | `participate.flat.placeholder` | e.g., A-402 | उदा., A-402 |
 | `participate.site.label` | Site Name | संकुलाचे नाव (Site Name) |
 | `participate.site.placeholder` | Select your society / site | तुमची सोसायटी / संकुल निवडा |
+| `participate.site.other_option` | Other | इतर (Other) |
+| `participate.site.other_label` | Please specify your Site / Society / Health Center Name | संकुलाचे / केंद्राचे नाव लिहा |
+| `participate.site.other_placeholder` | Enter site / society / center name | तुमच्या सोसायटीचे किंवा केंद्राचे नाव लिहा |
 | `participate.date.label` | Date, when disposed? | विल्हेवाट लावण्याची तारीख |
 | `participate.photo.label` | Photo (Optional) | छायाचित्र (ऐच्छिक) |
 | `participate.photo.camera` | Take Photo | थेट फोटो काढा |
