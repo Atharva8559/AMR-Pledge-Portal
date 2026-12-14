@@ -2228,18 +2228,43 @@ function submitParticipation(event) {
 
   if (submitBtn) submitBtn.disabled = true;
 
+  var payload = {
+    name: name,
+    site_name: siteName,
+    other_site_name: siteName === 'Other' ? otherSiteName : '',
+    flat_number: flatNumber,
+    disposal_date: disposalDate,
+    photo: _participatePhotoDataUrl || '',
+    consent: true
+  };
+
+  if (location.protocol === 'file:') {
+    try {
+      var localList = JSON.parse(localStorage.getItem('dfh_local_participations') || '[]');
+      if (!Array.isArray(localList)) localList = [];
+      localList.push(Object.assign({ submitted_at: new Date().toISOString() }, payload));
+      localStorage.setItem('dfh_local_participations', JSON.stringify(localList));
+    } catch (e) {}
+
+    if (submitBtn) submitBtn.disabled = false;
+    closeDirectCamera();
+    if (formEl) formEl.hidden = true;
+    if (successEl) {
+      var descEl = successEl.querySelector('p');
+      if (descEl) {
+        descEl.textContent = isMr
+          ? 'पूर्वावलोकन मोड (file://): नोंदणी तात्पुरती ब्राउझरमध्ये जतन केली आहे. सर्व्हरवर जतन करण्यासाठी http://localhost:3000 किंवा थेट वेबसाइट उघडा.'
+          : 'Local preview (file://): saved in your browser for preview. Open via http://localhost:3000 (npm start) or your live site to store on the server.';
+      }
+      successEl.hidden = false;
+    }
+    return;
+  }
+
   fetch('/api/participate', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      name: name,
-      site_name: siteName,
-      other_site_name: siteName === 'Other' ? otherSiteName : '',
-      flat_number: flatNumber,
-      disposal_date: disposalDate,
-      photo: _participatePhotoDataUrl || '',
-      consent: true
-    })
+    body: JSON.stringify(payload)
   })
     .then(function (res) {
       return res.json().then(function (data) {
