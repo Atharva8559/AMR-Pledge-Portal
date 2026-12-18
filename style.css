@@ -2379,6 +2379,11 @@ nav ul li a:active {
    ═══════════════════════════════════════════════ */
 .roadmap-timeline-section {
   background: var(--white);
+  padding: var(--space-9) 0;
+}
+
+.roadmap-timeline-section .section-header {
+  margin-bottom: var(--space-6);
 }
 
 .roadmap-header-badge {
@@ -2408,8 +2413,12 @@ nav ul li a:active {
 .roadmap-event-item {
   display: flex;
   align-items: stretch;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-5);
   position: relative;
+}
+
+.roadmap-event-item:last-child {
+  margin-bottom: 0;
 }
 
 .event-left-col {
@@ -2460,8 +2469,8 @@ nav ul li a:active {
 
 .event-right-card {
   flex: 1;
-  margin-left: 24px;
-  padding: var(--space-5) var(--space-6);
+  margin-left: 20px;
+  padding: var(--space-4) var(--space-5);
   border-left: 4px solid var(--green-600);
 }
 
@@ -2473,8 +2482,8 @@ nav ul li a:active {
 
 .event-card-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: var(--space-6);
+  grid-template-columns: 1.45fr 0.55fr;
+  gap: var(--space-5);
   align-items: center;
 }
 
@@ -2482,29 +2491,32 @@ nav ul li a:active {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--space-1) 0;
+  padding: 0;
 }
 
 .event-text-content h3.event-title {
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-snug);
   line-height: var(--lh-heading);
   color: var(--gray-900);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .event-desc {
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   font-weight: var(--weight-normal);
   color: var(--gray-700);
-  line-height: var(--lh-body);
+  line-height: 1.55;
   max-width: none;
 }
 
 /* Carousel */
 .event-carousel-wrapper {
   position: relative;
+  width: 100%;
+  max-width: 260px;
+  justify-self: end;
   border-radius: var(--radius-md);
   overflow: hidden;
 }
@@ -3075,6 +3087,11 @@ footer::after {
     gap: var(--space-4);
   }
 
+  .event-carousel-wrapper {
+    max-width: 280px;
+    justify-self: start;
+  }
+
   .vertical-roadmap-wrapper {
     padding-left: 100px;
   }
@@ -3156,7 +3173,9 @@ footer::after {
      One column means a gap is vertical rhythm, not a gutter, so it tightens
      with everything else. */
   .iec-grid.horizontal-cards-grid { gap: var(--space-3); }
-  .roadmap-event-item { margin-bottom: var(--space-6); }
+  .roadmap-timeline-section { padding: var(--space-7) 0; }
+  .roadmap-event-item { margin-bottom: var(--space-4); }
+  .event-carousel-wrapper { max-width: 250px; margin: 0 auto; }
   .partners-logos-grid { gap: var(--space-4); }
   .partner-logo-img { height: 32px; }
 
