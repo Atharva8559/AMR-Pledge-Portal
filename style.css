@@ -401,7 +401,7 @@ footer button:focus-visible {
 }
 
 section {
-  padding: var(--space-8) 0;
+  padding: var(--space-12) 0;
   position: relative;
 }
 
@@ -652,11 +652,13 @@ nav ul li a:active {
    ═══════════════════════════════════════════════ */
 .hero-watch-section {
   position: relative;
+  min-height: calc(100vh - 64px);
+  min-height: calc(100dvh - 64px);
   display: flex;
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #072b22 0%, #005647 45%, #0d4638 100%);
-  padding: var(--space-8) 0;
+  padding: 2rem 0;
   overflow: hidden;
   border-bottom: 2px solid rgba(255, 255, 255, 0.1);
   box-sizing: border-box;
@@ -675,7 +677,7 @@ nav ul li a:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-7);
+  gap: 3rem;
   position: relative;
   z-index: 2;
   width: 100%;
@@ -798,13 +800,10 @@ nav ul li a:active {
 }
 
 @media (max-width: 900px) {
-  .hero-watch-section {
-    padding: var(--space-6) 0;
-  }
   .hero-watch-container {
     flex-direction: column;
     text-align: center;
-    gap: var(--space-5);
+    gap: 2rem;
   }
   .hero-watch-video-col {
     align-items: center;
@@ -856,7 +855,7 @@ nav ul li a:active {
 
 .swachh-pledge-card {
   position: relative;
-  padding: var(--space-8) 0;
+  padding: var(--space-12) 0;
   text-align: center;
 }
 
@@ -903,7 +902,7 @@ nav ul li a:active {
   color: var(--green-100);
   letter-spacing: var(--tracking-wide);
   line-height: var(--lh-tight);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
 }
 
 .pledge-main-title {
@@ -911,7 +910,7 @@ nav ul li a:active {
   color: var(--white);
   font-weight: var(--weight-black);
   line-height: var(--lh-tight);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
   letter-spacing: var(--tracking-tighter);
 }
 
@@ -919,7 +918,7 @@ nav ul li a:active {
   font-size: var(--text-md);
   color: rgba(255,255,255,0.75);
   line-height: var(--lh-loose);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-7);
   max-width: min(var(--measure-narrow), 100%);
   margin-left: auto;
   margin-right: auto;
@@ -933,7 +932,7 @@ nav ul li a:active {
   display: grid;
   gap: var(--space-3);
   max-width: 520px;
-  margin: 0 auto var(--space-6);
+  margin: 0 auto var(--space-8);
   padding: 0;
   text-align: left;
 }
@@ -1117,7 +1116,7 @@ nav ul li a:active {
    ═══════════════════════════════════════════════ */
 .section-header {
   text-align: center;
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-10);
 }
 
 /* Eyebrow: size, weight, tracking and hue all step away from the title
@@ -1129,14 +1128,14 @@ nav ul li a:active {
   border: 1px solid var(--green-100);
   border-radius: var(--radius-full);
   color: var(--green-600);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 .section-title {
   font-size: var(--text-3xl);
   font-weight: var(--weight-bold);
   color: var(--gray-900);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
   letter-spacing: var(--tracking-tight);
   line-height: var(--lh-title);
   /* Display headings read best short. Capping the measure forces a balanced
@@ -1654,7 +1653,7 @@ nav ul li a:active {
 /* Video Card */
 .centered-video-section {
   max-width: 780px;
-  margin: var(--space-6) auto 0;
+  margin: var(--space-8) auto 0;
   width: 100%;
 }
 
@@ -1734,7 +1733,7 @@ nav ul li a:active {
    nothing else competing — so it sits a step above the grids of cards elsewhere
    and does not lift on hover, because there is nowhere for it to go. */
 .quiz-card {
-  padding: var(--space-6);
+  padding: var(--space-8);
   border-top: 4px solid var(--green-600);
   box-shadow: var(--shadow-md);
 }
@@ -2052,12 +2051,8 @@ nav ul li a:active {
 .testimonials-section {
   position: relative;
   background: linear-gradient(180deg, var(--gray-50) 0%, rgba(240, 253, 244, 0.75) 45%, var(--white) 100%);
-  padding: var(--space-7) 0 var(--space-6);
+  padding: var(--space-10) 0;
   overflow: hidden;
-}
-
-.testimonials-section .section-header {
-  margin-bottom: var(--space-5);
 }
 
 .testimonials-carousel-wrapper {
@@ -2101,7 +2096,7 @@ nav ul li a:active {
   position: relative;
   background: var(--white);
   border-radius: var(--radius-xl);
-  padding: clamp(1.25rem, 2.5vw, 2rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
   border: 1px solid rgba(22, 101, 52, 0.12);
   border-top: 4px solid var(--green-600);
   box-shadow: 0 20px 40px -15px rgba(22, 101, 52, 0.1), 0 4px 12px rgba(0, 0, 0, 0.03);
@@ -2279,7 +2274,7 @@ nav ul li a:active {
   justify-content: center;
   align-items: center;
   gap: 0.5rem;
-  margin-top: var(--space-4);
+  margin-top: var(--space-6);
 }
 
 .testimonial-dots .dot {
@@ -2307,7 +2302,6 @@ nav ul li a:active {
 .leaders-section {
   background: linear-gradient(180deg, var(--white) 0%, var(--orange-100) 50%, var(--gray-50) 100%);
   border-top: 1px solid var(--border-default);
-  padding: var(--space-6) 0 var(--space-7);
 }
 
 .leaders-section .testimonial-card {
@@ -2349,7 +2343,7 @@ nav ul li a:active {
 
 @media (max-width: 768px) {
   .testimonials-section {
-    padding: var(--space-6) 0;
+    padding: var(--space-8) 0;
   }
   .testimonial-grid {
     grid-template-columns: 1fr;
@@ -2385,11 +2379,11 @@ nav ul li a:active {
    ═══════════════════════════════════════════════ */
 .roadmap-timeline-section {
   background: var(--white);
-  padding: var(--space-8) 0;
+  padding: var(--space-9) 0;
 }
 
 .roadmap-timeline-section .section-header {
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-6);
 }
 
 .roadmap-header-badge {
@@ -2712,7 +2706,7 @@ nav ul li a:active {
    PARTNERS SECTION
    ═══════════════════════════════════════════════ */
 .partners-banner-bottom {
-  padding: var(--space-7) 0;
+  padding: var(--space-9) 0;
   background: var(--gray-50);
   border-top: 1px solid var(--border-default);
 }
@@ -2728,7 +2722,7 @@ nav ul li a:active {
   text-align: center;
   letter-spacing: var(--tracking-widest);
   color: var(--text-muted);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-7);
 }
 
 .partners-logos-grid {
@@ -2736,7 +2730,7 @@ nav ul li a:active {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-7);
 }
 
 .partner-logo-card {
@@ -2777,7 +2771,7 @@ nav ul li a:active {
    ═══════════════════════════════════════════════ */
 footer {
   background: var(--green-900);
-  padding: var(--space-8) 0 0;
+  padding: var(--space-11) 0 0;
   color: rgba(255,255,255,0.8);
 }
 
@@ -2788,8 +2782,8 @@ footer::after {
 .footer-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: var(--space-7);
-  padding-bottom: var(--space-7);
+  gap: var(--space-9);
+  padding-bottom: var(--space-9);
   border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
@@ -2881,7 +2875,7 @@ footer::after {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--space-4) 0;
+  padding: var(--space-6) 0;
 }
 
 .footer-bottom p {
@@ -3151,11 +3145,11 @@ footer::after {
      .pledge-section, .partners-banner-bottom and footer all set padding via a
      class, which outranks the bare `section` selector. Overriding only
      `section` left the biggest bands untouched. */
-  section { padding: var(--space-6) 0; }
-  .swachh-pledge-card { padding: var(--space-6) 0; }
-  .partners-banner-bottom { padding: var(--space-6) 0; }
-  footer { padding: var(--space-7) 0 0; }
-  .section-header { margin-bottom: var(--space-5); }
+  section { padding: var(--space-9) 0; }
+  .swachh-pledge-card { padding: var(--space-8) 0; }
+  .partners-banner-bottom { padding: var(--space-8) 0; }
+  footer { padding: var(--space-9) 0 0; }
+  .section-header { margin-bottom: var(--space-7); }
 
   /* ── CARD INTERIORS ───────────────────────────
      A 328px card with 32px of padding leaves 264px of text. Dropping to 20px
@@ -3179,7 +3173,7 @@ footer::after {
      One column means a gap is vertical rhythm, not a gutter, so it tightens
      with everything else. */
   .iec-grid.horizontal-cards-grid { gap: var(--space-3); }
-  .roadmap-timeline-section { padding: var(--space-6) 0; }
+  .roadmap-timeline-section { padding: var(--space-7) 0; }
   .roadmap-event-item { margin-bottom: var(--space-4); }
   .event-carousel-wrapper { max-width: 250px; margin: 0 auto; }
   .partners-logos-grid { gap: var(--space-4); }
@@ -4463,7 +4457,7 @@ footer::after {
 }
 
 .participate-card {
-  padding: var(--space-6);
+  padding: var(--space-8);
   background: var(--white);
   border: 1px solid var(--green-100);
   border-radius: var(--radius-xl);
@@ -4473,7 +4467,7 @@ footer::after {
 .participate-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .participate-form-grid {
