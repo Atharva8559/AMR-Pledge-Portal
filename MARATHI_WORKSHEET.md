@@ -173,11 +173,10 @@ machine translation.
 | `testimonials.author7.name` | Dr. Sanjaykumar Jathar | डॉ. संजयकुमार जठार |
 | `testimonials.author7.designation` | Assistant Director, State Health Education and Communication Department, Pune. | सहाय्यक संचालक, राज्य आरोग्य शिक्षण व संपर्क विभाग, पुणे. |
 
-## leaders  (6/6 done)
+## leaders  (5/5 done)
 
 | Key | English | Marathi |
 |---|---|---|
-| `leaders.subtitle` | Community Voices | समुदायाचा आवाज |
 | `leaders.title` | Community Leaders | समुदाय नेते |
 | `leaders.badge` | Community Leader | समुदाय नेतृत्व |
 | `leaders.quote1` | “Antimicrobial resistance is one of the most important health issues that needs to be addressed right now. Healthcare providers, especially doctors, play a crucial role in tackling it. By spending at least one minute counselling patients about antimicrobial resistance and ensuring that they take medicines exactly as prescribed, doctors can make a meaningful difference. This small initiative at the individual level can help mitigate AMR and protect the effectiveness of medicines for future generations.” | “प्रतिजैविक प्रतिकारशक्ती (AMR) ही आजच्या काळातील सर्वात महत्त्वाच्या आरोग्य समस्यांपैकी एक असून, त्यावर तातडीने उपाययोजना करणे गरजेचे आहे. यावर मात करण्यात आरोग्य सेवा पुरवठादार, विशेषतः डॉक्टर, अत्यंत महत्त्वाची भूमिका बजावतात. रुग्णांना प्रतिजैविक प्रतिकारशक्तीबद्दल समुपदेशन करण्यासाठी आणि त्यांनी डॉक्टरांच्या सल्ल्यानुसार अचूकपणे औषधे घ्यावीत यासाठी किमान एक मिनिट वेळ देऊन डॉक्टर मोठा सकारात्मक बदल घडवू शकतात. वैयक्तिक स्तरावरील हा छोटासा उपक्रम AMR कमी करण्यास आणि पुढील पिढ्यांसाठी औषधांची परिणामकारकता जपण्यास मदत करू शकतो.” |

@@ -286,8 +286,6 @@ registerStrings('mr', {
   'testimonials.author7.designation': 'सहाय्यक संचालक, राज्य आरोग्य शिक्षण व संपर्क विभाग, पुणे.',
 
   // ── leaders ───────────────────────────────────────────────────
-  // EN: Community Voices
-  'leaders.subtitle': 'समुदायाचा आवाज',
   // EN: Community Leaders
   'leaders.title': 'समुदाय नेते',
   // EN: Community Leader

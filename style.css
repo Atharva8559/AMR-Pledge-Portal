@@ -2051,7 +2051,7 @@ nav ul li a:active {
 .testimonials-section {
   position: relative;
   background: linear-gradient(180deg, var(--gray-50) 0%, rgba(240, 253, 244, 0.75) 45%, var(--white) 100%);
-  padding: var(--section-padding-y) 0;
+  padding: var(--space-10) 0;
   overflow: hidden;
 }
 
@@ -2342,6 +2342,9 @@ nav ul li a:active {
 }
 
 @media (max-width: 768px) {
+  .testimonials-section {
+    padding: var(--space-8) 0;
+  }
   .testimonial-grid {
     grid-template-columns: 1fr;
     text-align: center;
