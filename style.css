@@ -2051,8 +2051,12 @@ nav ul li a:active {
 .testimonials-section {
   position: relative;
   background: linear-gradient(180deg, var(--gray-50) 0%, rgba(240, 253, 244, 0.75) 45%, var(--white) 100%);
-  padding: var(--space-10) 0;
+  padding: var(--space-7) 0 var(--space-6);
   overflow: hidden;
+}
+
+.testimonials-section .section-header {
+  margin-bottom: var(--space-5);
 }
 
 .testimonials-carousel-wrapper {
@@ -2274,7 +2278,7 @@ nav ul li a:active {
   justify-content: center;
   align-items: center;
   gap: 0.5rem;
-  margin-top: var(--space-6);
+  margin-top: var(--space-4);
 }
 
 .testimonial-dots .dot {
@@ -2302,6 +2306,7 @@ nav ul li a:active {
 .leaders-section {
   background: linear-gradient(180deg, var(--white) 0%, var(--orange-100) 50%, var(--gray-50) 100%);
   border-top: 1px solid var(--border-default);
+  padding: var(--space-6) 0 var(--space-7);
 }
 
 .leaders-section .testimonial-card {
@@ -2343,7 +2348,7 @@ nav ul li a:active {
 
 @media (max-width: 768px) {
   .testimonials-section {
-    padding: var(--space-8) 0;
+    padding: var(--space-6) 0;
   }
   .testimonial-grid {
     grid-template-columns: 1fr;
