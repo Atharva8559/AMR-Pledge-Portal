@@ -285,6 +285,20 @@ registerStrings('mr', {
   // EN: Assistant Director, State Health Education and Communication Department, Pune.
   'testimonials.author7.designation': 'सहाय्यक संचालक, राज्य आरोग्य शिक्षण व संपर्क विभाग, पुणे.',
 
+  // ── leaders ───────────────────────────────────────────────────
+  // EN: Community Voices
+  'leaders.subtitle': 'समुदायाचा आवाज',
+  // EN: Community Leaders
+  'leaders.title': 'समुदाय नेते',
+  // EN: Community Leader
+  'leaders.badge': 'समुदाय नेतृत्व',
+  // EN: Mr. Anil Waghmare quote
+  'leaders.quote1': '“प्रतिजैविक प्रतिकारशक्ती (AMR) ही आजच्या काळातील सर्वात महत्त्वाच्या आरोग्य समस्यांपैकी एक असून, त्यावर तातडीने उपाययोजना करणे गरजेचे आहे. यावर मात करण्यात आरोग्य सेवा पुरवठादार, विशेषतः डॉक्टर, अत्यंत महत्त्वाची भूमिका बजावतात. रुग्णांना प्रतिजैविक प्रतिकारशक्तीबद्दल समुपदेशन करण्यासाठी आणि त्यांनी डॉक्टरांच्या सल्ल्यानुसार अचूकपणे औषधे घ्यावीत यासाठी किमान एक मिनिट वेळ देऊन डॉक्टर मोठा सकारात्मक बदल घडवू शकतात. वैयक्तिक स्तरावरील हा छोटासा उपक्रम AMR कमी करण्यास आणि पुढील पिढ्यांसाठी औषधांची परिणामकारकता जपण्यास मदत करू शकतो.”',
+  // EN: Mr. Anil Waghmare
+  'leaders.author1.name': 'श्री. अनिल वाघमारे',
+  // EN: Block Development Officer, Panchayat Samiti, Khandala Block
+  'leaders.author1.designation': 'गट विकास अधिकारी, पंचायत समिती, खंडाळा ब्लॉक',
+
   // ── roadmap ───────────────────────────────────────────────────
   // EN: Project Milestones
   'roadmap.subtitle': 'प्रकल्पाचे टप्पे',

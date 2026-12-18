@@ -2441,97 +2441,125 @@ setInterval(() => {
   });
 }, 4500);
 
-// ─── Quotes & Testimonials Carousel ───
-let testimonialInterval = null;
+// ─── Quotes & Testimonials / Community Leaders Shared Carousel ───
+function createQuoteCarousel(cfg) {
+  let timer = null;
 
-function moveTestimonial(direction) {
-  const track = document.getElementById('testimonialsTrack');
-  if (!track) return;
-  const slides = track.querySelectorAll('.testimonial-slide');
-  if (slides.length <= 1) return;
+  function setSlide(slideIndex) {
+    const track = document.getElementById(cfg.trackId);
+    if (!track) return;
+    const slides = track.querySelectorAll('.testimonial-slide');
+    const dots = document.querySelectorAll('#' + cfg.dotsId + ' .dot');
 
-  let currentIndex = 0;
-  slides.forEach((slide, idx) => {
-    if (slide.classList.contains('active')) currentIndex = idx;
-  });
-
-  let nextIndex = currentIndex + direction;
-  if (nextIndex < 0) nextIndex = slides.length - 1;
-  if (nextIndex >= slides.length) nextIndex = 0;
-
-  setTestimonialSlide(nextIndex);
-}
-
-function setTestimonialSlide(slideIndex) {
-  const track = document.getElementById('testimonialsTrack');
-  if (!track) return;
-  const slides = track.querySelectorAll('.testimonial-slide');
-  const dots = document.querySelectorAll('#testimonialDots .dot');
-
-  slides.forEach((slide, idx) => {
-    slide.classList.toggle('active', idx === slideIndex);
-  });
-  dots.forEach((dot, idx) => {
-    dot.classList.toggle('active', idx === slideIndex);
-    dot.setAttribute('aria-current', idx === slideIndex ? 'true' : 'false');
-  });
-}
-
-function startTestimonialTimer() {
-  stopTestimonialTimer();
-  const track = document.getElementById('testimonialsTrack');
-  if (!track) return;
-  const slides = track.querySelectorAll('.testimonial-slide');
-  if (slides.length <= 1) return;
-  testimonialInterval = setInterval(() => {
-    moveTestimonial(1);
-  }, 7000);
-}
-
-function stopTestimonialTimer() {
-  if (testimonialInterval) {
-    clearInterval(testimonialInterval);
-    testimonialInterval = null;
+    slides.forEach((slide, idx) => {
+      slide.classList.toggle('active', idx === slideIndex);
+    });
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === slideIndex);
+      dot.setAttribute('aria-current', idx === slideIndex ? 'true' : 'false');
+    });
   }
-}
 
-window.moveTestimonial = moveTestimonial;
-window.setTestimonialSlide = setTestimonialSlide;
+  function move(direction) {
+    const track = document.getElementById(cfg.trackId);
+    if (!track) return;
+    const slides = track.querySelectorAll('.testimonial-slide');
+    if (slides.length <= 1) return;
 
-(function initTestimonialsCarousel() {
-  const init = () => {
-    const slider = document.getElementById('testimonialsSlider');
-    if (!slider) return;
+    let currentIndex = 0;
+    slides.forEach((slide, idx) => {
+      if (slide.classList.contains('active')) currentIndex = idx;
+    });
 
-    slider.addEventListener('mouseenter', stopTestimonialTimer);
-    slider.addEventListener('mouseleave', startTestimonialTimer);
-    slider.addEventListener('focusin', stopTestimonialTimer);
-    slider.addEventListener('focusout', startTestimonialTimer);
+    let nextIndex = currentIndex + direction;
+    if (nextIndex < 0) nextIndex = slides.length - 1;
+    if (nextIndex >= slides.length) nextIndex = 0;
+
+    setSlide(nextIndex);
+  }
+
+  function startTimer() {
+    stopTimer();
+    const track = document.getElementById(cfg.trackId);
+    if (!track) return;
+    const slides = track.querySelectorAll('.testimonial-slide');
+    if (slides.length <= 1) return;
+    timer = setInterval(() => {
+      move(1);
+    }, 7000);
+  }
+
+  function stopTimer() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function init() {
+    const slider = document.getElementById(cfg.sliderId);
+    const track = document.getElementById(cfg.trackId);
+    if (!slider || !track) return;
+
+    const slides = track.querySelectorAll('.testimonial-slide');
+    const showControls = slides.length > 1;
+    [cfg.prevBtnId, cfg.nextBtnId, cfg.dotsId].forEach((id) => {
+      const el = id ? document.getElementById(id) : null;
+      if (el) el.hidden = !showControls;
+    });
+
+    slider.addEventListener('mouseenter', stopTimer);
+    slider.addEventListener('mouseleave', startTimer);
+    slider.addEventListener('focusin', stopTimer);
+    slider.addEventListener('focusout', startTimer);
 
     let touchStartX = 0;
     slider.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
-      stopTestimonialTimer();
+      stopTimer();
     }, { passive: true });
 
     slider.addEventListener('touchend', (e) => {
       const touchEndX = e.changedTouches[0].screenX;
       const diff = touchStartX - touchEndX;
       if (Math.abs(diff) > 40) {
-        moveTestimonial(diff > 0 ? 1 : -1);
+        move(diff > 0 ? 1 : -1);
       }
-      startTestimonialTimer();
+      startTimer();
     }, { passive: true });
 
-    startTestimonialTimer();
-  };
+    startTimer();
+  }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
   }
-})();
+
+  return { move, setSlide };
+}
+
+const testimonialsCarousel = createQuoteCarousel({
+  sliderId: 'testimonialsSlider',
+  trackId: 'testimonialsTrack',
+  dotsId: 'testimonialDots',
+  prevBtnId: 'testimonialPrevBtn',
+  nextBtnId: 'testimonialNextBtn'
+});
+
+const leadersCarousel = createQuoteCarousel({
+  sliderId: 'leadersSlider',
+  trackId: 'leadersTrack',
+  dotsId: 'leadersDots',
+  prevBtnId: 'leadersPrevBtn',
+  nextBtnId: 'leadersNextBtn'
+});
+
+window.moveTestimonial = testimonialsCarousel.move;
+window.setTestimonialSlide = testimonialsCarousel.setSlide;
+window.moveLeader = leadersCarousel.move;
+window.setLeaderSlide = leadersCarousel.setSlide;
 
 // ─── Sticky Header Scroll Shadow Effect ───
 (function () {

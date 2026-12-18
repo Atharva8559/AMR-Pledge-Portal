@@ -1051,6 +1051,87 @@
     </div>
   </section>
 
+  <!-- Community Leaders Section -->
+  <section class="testimonials-section leaders-section" id="community-leaders" aria-labelledby="leaders-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle" data-i18n="leaders.subtitle">Community Voices</span>
+        <h2 class="section-title" id="leaders-title" data-i18n="leaders.title">Community Leaders</h2>
+      </div>
+
+      <div class="testimonials-carousel-wrapper reveal">
+        <div class="testimonials-slider" id="leadersSlider" role="region" aria-roledescription="carousel"
+          aria-label="Community Leaders Quotes">
+          <div class="testimonials-track" id="leadersTrack">
+
+            <!-- Leader Slide 1: Mr. Anil Waghmare -->
+            <div class="testimonial-slide active" role="group" aria-roledescription="slide" aria-label="Slide 1 of 1">
+              <div class="testimonial-card">
+                <div class="quote-mark-icon" aria-hidden="true">
+                  <svg width="52" height="52" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                  </svg>
+                </div>
+                <div class="testimonial-grid">
+                  <div class="testimonial-expert-col">
+                    <div class="expert-photo-frame">
+                      <picture>
+                        <source srcset="assets/web/leaders/anil_waghmare.webp" type="image/webp">
+                        <img src="assets/leaders/anil_waghmare.jpg" alt="Mr. Anil Waghmare"
+                          class="expert-photo" width="323" height="430" loading="lazy" decoding="async">
+                      </picture>
+                    </div>
+                    <div class="expert-badge">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <polyline points="9 12 11 14 15 10" />
+                      </svg>
+                      <span data-i18n="leaders.badge">Community Leader</span>
+                    </div>
+                  </div>
+
+                  <div class="testimonial-content-col">
+                    <blockquote class="testimonial-quote">
+                      <p data-i18n="leaders.quote1">“Antimicrobial resistance is one of the most important health issues that needs to be addressed right now. Healthcare providers, especially doctors, play a crucial role in tackling it. By spending at least one minute counselling patients about antimicrobial resistance and ensuring that they take medicines exactly as prescribed, doctors can make a meaningful difference. This small initiative at the individual level can help mitigate AMR and protect the effectiveness of medicines for future generations.”</p>
+                    </blockquote>
+                    <div class="testimonial-author">
+                      <h3 class="author-name" data-i18n="leaders.author1.name">Mr. Anil Waghmare</h3>
+                      <p class="author-designation" data-i18n="leaders.author1.designation">Block Development Officer, Panchayat Samiti, Khandala Block</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Carousel Navigation Controls (auto-shown when multiple leaders exist) -->
+        <button type="button" class="testimonial-nav prev" id="leadersPrevBtn" onclick="moveLeader(-1)"
+          aria-label="Previous quote" data-i18n-attr="aria-label:common.carousel.prev" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button type="button" class="testimonial-nav next" id="leadersNextBtn" onclick="moveLeader(1)"
+          aria-label="Next quote" data-i18n-attr="aria-label:common.carousel.next" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+
+        <div class="testimonial-dots" id="leadersDots" hidden>
+          <button type="button" class="dot active" onclick="setLeaderSlide(0)" aria-label="Go to slide 1"
+            aria-current="true" data-i18n-attr="aria-label:common.carousel.slide_1"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
   <!-- Carousel-based Vertical Event Timeline Roadmap Section (Kept at the END) -->
   <section class="roadmap-timeline-section" id="milestones">

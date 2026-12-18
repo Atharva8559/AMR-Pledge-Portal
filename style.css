@@ -2298,6 +2298,40 @@ nav ul li a:active {
   background: var(--green-600);
 }
 
+/* Community Leaders variant — complements Quotes & Testimonials with Saffron Orange accent */
+.leaders-section {
+  background: linear-gradient(180deg, var(--white) 0%, var(--orange-100) 50%, var(--gray-50) 100%);
+  border-top: 1px solid var(--border-default);
+}
+
+.leaders-section .testimonial-card {
+  border-color: rgba(242, 101, 34, 0.16);
+  border-top-color: var(--orange-600);
+}
+
+.leaders-section .quote-mark-icon {
+  color: rgba(242, 101, 34, 0.14);
+}
+
+.leaders-section .expert-photo-frame {
+  box-shadow: 0 8px 24px -4px rgba(242, 101, 34, 0.22), 0 0 0 3px var(--orange-600);
+}
+
+.leaders-section .expert-badge {
+  background: var(--orange-100);
+  color: #b8440e;
+  border-color: rgba(242, 101, 34, 0.3);
+}
+
+.leaders-section .testimonial-dots .dot.active {
+  background: var(--orange-600);
+}
+
+.leaders-section .testimonial-nav[hidden],
+.leaders-section .testimonial-dots[hidden] {
+  display: none !important;
+}
+
 @media (max-width: 900px) {
   .testimonial-nav.prev {
     left: 2px;
