@@ -144,7 +144,7 @@ machine translation.
 | `quiz.results.default_message` | Great job! | छान काम! |
 | `quiz.results.retake` | Retake Quiz | पुन्हा प्रश्नमंजुषा द्या |
 
-## testimonials  (21/21 done)
+## testimonials  (24/24 done)
 
 | Key | English | Marathi |
 |---|---|---|
@@ -169,6 +169,9 @@ machine translation.
 | `testimonials.quote6` | “Safe disposal of unused and expired antibiotics is a shared civic responsibility. It is a crucial part of India's efforts to combat antimicrobial resistance.” | “न वापरलेल्या आणि मुदतबाह्य प्रतिजैविकांची सुरक्षित विल्हेवाट लावणे ही प्रत्येकाची सामूहिक नागरी जबाबदारी आहे. प्रतिजैविक प्रतिकारशक्तीविरुद्ध (AMR) भारताच्या लढ्यातील हा एक अत्यंत महत्त्वाचा भाग आहे.” |
 | `testimonials.author6.name` | Dr. Nitin Ambadekar | डॉ. नितीन अंबाडेकर |
 | `testimonials.author6.designation` | Director Health Services, Maharashtra | संचालक, आरोग्य सेवा, महाराष्ट्र |
+| `testimonials.quote7` | “To address the growing threat of Antimicrobial Resistance (AMR), it is essential to create awareness among citizens about the safe disposal of leftover and expired medicines, along with promoting the responsible use of medicines. Citizens should not store such medicines at home but deposit them in authorised medicine collection bins. Everyone should actively participate in this campaign and help spread the message: 'Don't Throw Away, Give Them Back!'” | “प्रतिजैविक प्रतिकारशक्तीचा (AMR) वाढता धोका रोखण्यासाठी औषधांचा जबाबदार वापर वाढवण्यासोबतच, उरलेल्या आणि मुदतबाह्य औषधांच्या सुरक्षित विल्हेवाटीबाबत नागरिकांमध्ये जनजागृती करणे अत्यंत आवश्यक आहे. नागरिकांनी अशी औषधे घरी साठवून न ठेवता ती अधिकृत औषध संकलन डब्यांत (कलेक्शन बिन्समध्ये) जमा करावीत. सर्वांनी या मोहिमेत सक्रिय सहभाग घेऊन ‘फेकू नका, परत द्या!’ हा संदेश सर्वत्र पोहोचवण्यास मदत करावी.” |
+| `testimonials.author7.name` | Dr. Sanjaykumar Jathar | डॉ. संजयकुमार जठार |
+| `testimonials.author7.designation` | Assistant Director, State Health Education and Communication Department, Pune. | सहाय्यक संचालक, राज्य आरोग्य शिक्षण व संपर्क विभाग, पुणे. |
 
 ## roadmap  (76/76 done)
 

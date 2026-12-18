@@ -278,6 +278,12 @@ registerStrings('mr', {
   'testimonials.author6.name': 'डॉ. नितीन अंबाडेकर',
   // EN: Director Health Services, Maharashtra
   'testimonials.author6.designation': 'संचालक, आरोग्य सेवा, महाराष्ट्र',
+  // EN: Dr. Sanjaykumar Jathar quote
+  'testimonials.quote7': '“प्रतिजैविक प्रतिकारशक्तीचा (AMR) वाढता धोका रोखण्यासाठी औषधांचा जबाबदार वापर वाढवण्यासोबतच, उरलेल्या आणि मुदतबाह्य औषधांच्या सुरक्षित विल्हेवाटीबाबत नागरिकांमध्ये जनजागृती करणे अत्यंत आवश्यक आहे. नागरिकांनी अशी औषधे घरी साठवून न ठेवता ती अधिकृत औषध संकलन डब्यांत (कलेक्शन बिन्समध्ये) जमा करावीत. सर्वांनी या मोहिमेत सक्रिय सहभाग घेऊन ‘फेकू नका, परत द्या!’ हा संदेश सर्वत्र पोहोचवण्यास मदत करावी.”',
+  // EN: Dr. Sanjaykumar Jathar
+  'testimonials.author7.name': 'डॉ. संजयकुमार जठार',
+  // EN: Assistant Director, State Health Education and Communication Department, Pune.
+  'testimonials.author7.designation': 'सहाय्यक संचालक, राज्य आरोग्य शिक्षण व संपर्क विभाग, पुणे.',
 
   // ── roadmap ───────────────────────────────────────────────────
   // EN: Project Milestones
